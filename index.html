@@ -307,7 +307,21 @@ const SHOP={
  photos:[]                       /* photo files kept next to this page, e.g. 'photos/1.jpg' */
 };
 /* Paste your Firebase config here (see SETUP.md). While this is null the site runs in preview mode. */
-const FIREBASE_CONFIG=null;
+const FIREBASE_CONFIG= {
+    apiKey: "AIzaSyBLL7MeZqcoQqRTmfiBwM5pzM3W_98Yee8",
+
+    authDomain: "skchickencentre-bf34a.firebaseapp.com",
+
+    projectId: "skchickencentre-bf34a",
+
+    storageBucket: "skchickencentre-bf34a.firebasestorage.app",
+
+    messagingSenderId: "886204747392",
+
+    appId: "1:886204747392:web:c994c0828f7291a52a2065",
+
+    measurementId: "G-5WX6MPK5YM"
+  };
 const ADMIN_USER='ramesh', ADMIN_EMAIL='ramesh@skchickenshop.app';
 const PREVIEW_PIN='1234';
 
@@ -682,7 +696,7 @@ function route(){
   $('userWrap').hidden=!FIREBASE_CONFIG;$('passLabel').textContent=FIREBASE_CONFIG?'Password':'PIN';
   $('pinHint').textContent=FIREBASE_CONFIG?'':`Preview mode. The PIN is ${PREVIEW_PIN}.`;$('wrong').hidden=true;$('login').showModal()}
  if(view==='gallery'){watchPhotos();renderGallery()}
- if(view==='admin'&&isAdmin){watchPhotos();renderAdmin()}
+ if(view==='admin'&&isAdmin){watchPhotos();renderAdmin()} 
 }
 addEventListener('hashchange',()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());route();scrollTo(0,0)});
 const go=view=>{if(location.hash==='#'+view)route();else location.hash=view};
