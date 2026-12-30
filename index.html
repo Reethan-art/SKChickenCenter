@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S.K Chicken Shop</title>
+<meta name="claude:search" content="S.K Chicken Shop is a shop website with chicken rates per kg, a cart that sends orders on WhatsApp, a shop photo gallery, and links to two YouTube channels. The owner has an admin view to manage products, track chicken stock in kg, record sales and waste, and add photos. Red painted signboard on white shop tiles, in English and Tamil.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b8141f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23ffc61a'/%3E%3Cpath d='M17 16c-2-5 3-8 5-4 0-5 7-6 7-1 4-3 8 1 4 6z' fill='%23b8141f'/%3E%3Ccircle cx='25' cy='24' r='11' fill='%23fff'/%3E%3Cpath d='M13 43c1-10 5-18 12-18s10 9 11 18c-7 5-16 5-23 0z' fill='%23fff'/%3E%3Cpath d='M34 21l10 4-10 4z' fill='%23e8850c'/%3E%3Ccircle cx='28' cy='22' r='2.2' fill='%231d1a1a'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--tile:#f4f7f6;--grout:%23dbe3e0;--card:#fff;--ink:#211c1b;--mute:#66605e;--line:#dde2e0;--red:#b8141f;--redink:#b8141f;--yellow:#ffc61a;--leaf:#146c43;--lcd:#10231a;--digit:#9df5b4;color-scheme:light;
+--tiles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cpath d='M0 1H96M0 25H96M1 0V24M49 24V48' stroke='%23e3e9e7' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root{--tile:#141819;--card:#1f2425;--ink:#f1f3f2;--mute:#a9b0ae;--line:#323a3b;--redink:#ff8a8f;--leaf:#5fd69a;color-scheme:dark;
+--tiles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cpath d='M0 1H96M0 25H96M1 0V24M49 24V48' stroke='%23232a2b' stroke-width='2' fill='none'/%3E%3C/svg%3E")}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;padding-bottom:96px;background:var(--tile) var(--tiles);color:var(--ink);font:400 16px/1.5 "Anek Tamil",system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:800;font-stretch:80%}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:2px solid transparent;border-radius:8px;padding:8px 14px;font-weight:700;background:var(--yellow);color:#2a1606;text-decoration:none;display:inline-block;text-align:center}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #2f7df6;outline-offset:2px}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+label{display:block;font-size:14px;font-weight:600}
+.wrap{max-width:1040px;margin:auto;padding:0 14px}
+.plain{background:var(--card);border-color:var(--line);color:var(--ink)}
+.danger{background:transparent;border-color:var(--redink);color:var(--redink)}
+.green{background:#146c43;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;border-bottom:6px solid var(--yellow)}
+header .wrap{display:flex;align-items:center;gap:8px;padding-top:9px;padding-bottom:9px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0;color:inherit;text-decoration:none}
+.brand svg{width:44px;height:44px;flex:none}
+header h1{color:var(--yellow);font-size:clamp(19px,5.6vw,30px);font-stretch:75%}
+header small{display:block;font-size:13px;line-height:1.1}
+header button{white-space:nowrap;padding:6px 11px;font-size:14px}
+header .plain{background:transparent;color:#fff;border-color:#ffffff70}
+.yt{display:flex;gap:10px;flex:none;margin-right:4px}
+.yt a{position:relative;display:block;width:42px;height:42px;border-radius:50%}
+.yt img{width:100%;height:100%;border-radius:50%;border:2px solid var(--yellow);background:#fff;display:block}
+.yt a::after{content:"";position:absolute;right:-4px;bottom:-3px;width:17px;height:17px;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M6 4.5l7 4-7 4z' fill='%23211c1b'/%3E%3C/svg%3E")}
+@media(max-width:520px){header .wrap{flex-wrap:wrap}.brand{flex:1 1 calc(100% - 118px)}header .grow{flex:1}}
+</style>
+<header><div class="wrap">
+<a class="brand" href="#home">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ffc61a"/><path d="M17 16c-2-5 3-8 5-4 0-5 7-6 7-1 4-3 8 1 4 6z" fill="#b8141f"/><circle cx="25" cy="24" r="11" fill="#fff"/><path d="M13 43c1-10 5-18 12-18s10 9 11 18c-7 5-16 5-23 0z" fill="#fff"/><path d="M34 21l10 4-10 4z" fill="#e8850c"/><circle cx="28" cy="22" r="2.2" fill="#1d1a1a"/></svg>
+<div><h1 id="shopName">S.K Chicken Shop</h1><small id="ownerLine"></small></div></a>
+<div class="yt">
+<a href="https://www.youtube.com/@AmmaMediaChannel" target="_blank" rel="noopener" aria-label="Amma Media Channel on YouTube" title="Amma Media Channel on YouTube"><img data-logo="amma" alt="" width="42" height="42"></a>
+<a href="https://www.youtube.com/@ammamediachannelofficial" target="_blank" rel="noopener" aria-label="S K RAM on YouTube" title="S K RAM on YouTube"><img data-logo="sk" alt="" width="42" height="42"></a>
+</div>
+<button class="grow" id="galleryBtn" data-i="Gallery">Gallery</button>
+<button class="grow plain" id="langBtn" translate="no">தமிழ்</button>
+<button class="grow plain" id="adminBtn">Admin</button>
+</div></header>
+
+<main class="wrap" id="home">
+<style>
+#sample{margin:12px 0 0;background:var(--yellow);color:#2a1606;border-radius:8px;padding:8px 12px;font-weight:700}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:center;margin:22px 0}
+.hero h2{font-size:clamp(34px,6.4vw,58px);line-height:1.08;font-stretch:75%}
+.hero p{margin:12px 0 16px;font-size:18px;color:var(--mute);max-width:36ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:8px}
+.hero .actions .btn:first-child{background:var(--red);color:#fff}
+.board{background:var(--red);color:#fff;border:5px solid var(--yellow);border-radius:6px;outline:6px solid var(--red);margin:6px;padding:14px 18px 16px}
+.board h3{color:var(--yellow);font-size:30px;text-align:center;font-stretch:75%}
+.board p{margin:0 0 8px;max-width:none;color:#fff;text-align:center;font-size:14px}
+.rate{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-weight:600}
+.rate i{flex:1;border-bottom:2px dotted #ffffff70;min-width:12px}
+.rate b{color:var(--yellow);font-size:23px;font-weight:800;font-stretch:80%;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rate.out{opacity:.6}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+</style>
+<p id="sample" hidden data-i="sample">Preview: the prices and stock shown here are examples, not the shop's real rates.</p>
+<section class="hero">
+<div><h2 data-i="headline">Fresh chicken, cut the way you want</h2>
+<p data-i="sub">Pick your weight, send the order, then collect it from the shop.</p>
+<div class="actions"><button class="btn" id="orderNow" data-i="Order now">Order now</button><a class="btn plain wa" data-i="WhatsApp">WhatsApp</a><a class="btn plain call" data-i="Call the shop">Call the shop</a></div></div>
+<div class="board"><h3 data-i="Today's rate">Today's rate</h3><p id="today"></p><div id="rates"></div></div>
+</section>
+
+<style>
+#products h2,#visit h2,#gallery h2{font-size:32px;margin:26px 0 10px;background:var(--card);width:fit-content;padding:0 12px;border-radius:6px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:12px}
+.item{display:grid;grid-template-columns:104px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.thumb{width:104px;height:104px;border-radius:8px;background:#ffefbd;display:grid;place-items:center;font-size:52px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.item h3{font-size:22px}.item .ta{color:var(--mute);font-size:14px}
+.price{font-size:28px;font-weight:800;font-stretch:80%;color:var(--redink);font-variant-numeric:tabular-nums}
+.price small{font-size:15px;color:var(--mute)}
+.stock{font-size:14px;font-weight:700;color:var(--leaf)}.stock.low{color:var(--redink)}
+.pick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scale{display:flex;align-items:center;background:var(--lcd);border-radius:8px;overflow:hidden}
+.scale button{background:transparent;color:#fff;border:0;border-radius:0;font-size:22px;line-height:1;padding:8px 13px}
+.scale output{min-width:82px;text-align:center;color:var(--digit);font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.quick{display:flex;gap:4px}.quick button{background:transparent;border-color:var(--line);color:var(--ink);padding:5px 9px;font-size:14px}
+.quick button[aria-pressed=true]{border-color:var(--redink);color:var(--redink)}
+.pick .add{margin-left:auto;background:var(--red);color:#fff}
+</style>
+<section id="products"><h2 data-i="Order by weight">Order by weight</h2><div class="list" id="list"></div><p id="empty" hidden></p></section>
+
+<style>
+#channels h2{font-size:32px;margin:26px 0 10px;background:var(--card);width:fit-content;padding:0 12px;border-radius:6px}
+.chans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.chan{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;color:inherit;text-decoration:none}
+.chan img{width:68px;height:68px;border-radius:50%;background:#fff;flex:none}
+.chan b{display:block;font-size:20px;line-height:1.25}.chan span span{display:block;color:var(--mute);font-size:14px}
+.chan .watch{color:var(--redink);font-weight:700}
+</style>
+<section id="channels"><h2 data-i="Our YouTube channels">Our YouTube channels</h2><div class="chans">
+<a class="chan" href="https://www.youtube.com/@AmmaMediaChannel" target="_blank" rel="noopener"><img data-logo="amma" alt="" width="68" height="68"><span><b>Amma Media Channel</b><span data-i="Horror and mystery skits">Horror and mystery skits</span><span class="watch" data-i="Watch on YouTube">Watch on YouTube</span></span></a>
+<a class="chan" href="https://www.youtube.com/@ammamediachannelofficial" target="_blank" rel="noopener"><img data-logo="sk" alt="" width="68" height="68"><span><b>S K RAM</b><span data-i="Tamil family vlogs">Tamil family vlogs</span><span class="watch" data-i="Watch on YouTube">Watch on YouTube</span></span></a>
+</div><p><a class="btn" href="https://reethan-art.github.io/ammamediachannel-/" target="_blank" rel="noopener" data-i="Visit the channel website">Visit the channel website</a></p></section>
+
+<style>
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.info h3{font-size:18px}.info p{margin:2px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+</style>
+<section id="visit"><h2 data-i="Visit us">Visit us</h2><div class="info">
+<div><h3 data-i="Address">Address</h3><p id="vAddr"></p></div>
+<div><h3 data-i="Opening hours">Opening hours</h3><p id="vHours"></p></div>
+<div><h3 data-i="Phone">Phone</h3><p id="vPhone"></p></div>
+<div><h3 data-i="Map">Map</h3><p><a class="btn" id="vMap" target="_blank" rel="noopener" data-i="Find us on Google">Find us on Google</a></p></div>
+</div></section>
+</main>
+
+<main class="wrap" id="gallery" hidden>
+<style>
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,230px),1fr));gap:10px}
+.photos button{padding:0;aspect-ratio:4/3;overflow:hidden;background:var(--card);border:4px solid var(--card);box-shadow:0 2px 8px #0002}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.blank{background:var(--card);border:2px dashed var(--line);border-radius:10px;padding:34px 16px;text-align:center}
+#lightbox{width:min(900px,96vw);padding:8px;background:#111;color:#fff;text-align:center}
+#lightbox img{max-width:100%;max-height:72vh;display:block;margin:auto;touch-action:pan-y}
+#lightbox .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+</style>
+<h2 data-i="Shop photos">Shop photos</h2>
+<div class="photos" id="photos"></div>
+<div class="blank" id="noPhotos" hidden><p data-i="noPhotos">Shop photos are coming soon.</p><a class="btn" id="gMap" target="_blank" rel="noopener" data-i="See the shop on Google">See the shop on Google</a></div>
+<p><a class="btn plain" href="#home" data-i="Back to shop">Back to shop</a></p>
+</main>
+
+<main class="wrap" id="admin" hidden>
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#admin>.bar{margin-top:16px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:12px 0;padding:3px}
+.tabs button{flex:none;background:var(--card);color:var(--ink);border-color:var(--line)}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.box h3{font-size:21px;margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
+.tile{background:var(--lcd);color:#fff;border-radius:10px;padding:10px 12px}
+.tile b{display:block;color:var(--digit);font-size:28px;font-stretch:80%;font-variant-numeric:tabular-nums}
+.stockrow{padding:12px 0;border-top:1px solid var(--line)}
+.stockrow .bar b{font-size:18px}
+.inline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.inline input{width:120px}
+.acts input{flex:1 1 100%}.acts button{flex:1}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.form button{align-self:end}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.prow .thumb{width:52px;height:52px;font-size:28px}.prow .grow{flex:1;min-width:150px}
+.hint{color:var(--mute);font-size:14px;margin:4px 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
+.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;margin-bottom:4px}
+.shots button{width:100%}
+</style>
+<div class="bar"><h2>Admin</h2><button class="danger" id="logout">Log out</button></div>
+<p class="hint" id="modeNote"></p>
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" data-tab="today">Today's stock</button><button role="tab" data-tab="items">Products</button><button role="tab" data-tab="orders">Orders</button><button role="tab" data-tab="shots">Photos</button><button role="tab" data-tab="shop">Shop details</button></div>
+
+<section data-panel="today">
+<div class="tiles" id="tiles"></div>
+<div class="box"><h3>Chicken stock</h3><p class="hint">Type a weight, then tap what happened. "Stock in" is new chicken arriving, "Sold" is a counter sale, "Waste" is spoiled or cleaning loss.</p><div id="stockRows"></div></div>
+<div class="box"><h3>Today's entries</h3><div class="scroll" id="logs"></div></div>
+<div class="box"><h3>Last 7 days</h3><div class="scroll" id="week"></div></div>
+</section>
+
+<section data-panel="items">
+<div class="box"><h3>Add a product</h3>
+<form id="addForm" class="form">
+<label>Name<input id="nName" required maxlength="60"></label>
+<label>Tamil name (optional)<input id="nTa" maxlength="60"></label>
+<label>Sold by<select id="nUnit"><option value="kg">Weight (kg)</option><option value="pc">Piece</option></select></label>
+<label>Price per kg or piece<input id="nPrice" type="number" min="0" step="0.5" required></label>
+<label>Stock now (kg or pieces)<input id="nStock" type="number" min="0" step="0.001" required></label>
+<label>Photo (optional)<input id="nImg" type="file" accept="image/*"></label>
+<button>Add product</button>
+</form></div>
+<div class="box"><h3>All products</h3><div id="itemRows"></div></div>
+</section>
+
+<section data-panel="orders">
+<div class="box"><h3>New orders</h3><p class="hint" id="orderNote"></p><div id="orders"></div></div>
+<div class="box"><h3>Past orders</h3><div id="history"></div></div>
+</section>
+
+<section data-panel="shots">
+<div class="box"><h3>Shop photos</h3>
+<label>Add photos (you can pick several)<input id="shotInput" type="file" accept="image/*" multiple></label>
+<div class="shots" id="shotRows"></div></div>
+</section>
+
+<section data-panel="shop">
+<div class="box"><h3>Shop details</h3>
+<form id="shopForm" class="form">
+<label>Shop name<input id="sName" required maxlength="60"></label>
+<label>Owner<input id="sOwner" maxlength="60"></label>
+<label>Phone<input id="sPhone" type="tel" maxlength="20"></label>
+<label>WhatsApp, with country code<input id="sWhatsapp" type="tel" maxlength="20" placeholder="91… or 94…"></label>
+<label>Address<textarea id="sAddress" rows="2" maxlength="200"></textarea></label>
+<label>Opening hours<textarea id="sHours" rows="2" maxlength="100" placeholder="6 AM to 8 PM"></textarea></label>
+<label>Google map link<input id="sMap" type="url" maxlength="300"></label>
+<label>Currency sign<select id="sCurrency"><option>₹</option><option>Rs.</option></select></label>
+<label><input id="sSample" type="checkbox" style="width:auto"> Show "prices are examples" notice</label>
+<button>Save details</button>
+</form></div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;z-index:6;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:520px;margin:auto;display:flex;gap:4px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px #0004}
+nav a,nav button{flex:1;background:transparent;color:var(--ink);padding:4px;font-size:13px;line-height:1.2;border:0}
+nav a{display:block;text-align:center;text-decoration:none;cursor:pointer;font-weight:700}
+nav span{display:block;font-size:20px}
+#cartBtn{background:var(--red);color:#fff}
+dialog{border:0;border-radius:12px;padding:16px;width:min(460px,94vw);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.line{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+dialog label{margin-top:10px}
+.stack{display:grid;gap:8px;margin-top:12px}
+.err{color:var(--redink);font-weight:700}
+#toast{position:fixed;z-index:20;left:50%;bottom:90px;transform:translateX(-50%);background:#211c1b;color:#fff;padding:10px 16px;border-radius:10px;width:max-content;max-width:92vw;box-shadow:0 6px 20px #0005}
+</style>
+<nav aria-label="Main">
+<a href="#home"><span aria-hidden="true">🏠</span><b data-i="Home">Home</b></a>
+<a href="#gallery"><span aria-hidden="true">🖼️</span><b data-i="Gallery">Gallery</b></a>
+<a class="call"><span aria-hidden="true">📞</span><b data-i="Call">Call</b></a>
+<button id="cartBtn"><span aria-hidden="true">🛒</span><b id="cartCount">Cart</b></button>
+</nav>
+
+<dialog id="cart">
+<div class="bar"><h2 data-i="Your cart">Your cart</h2><button class="plain" data-close aria-label="Close">✕</button></div>
+<div id="lines"></div>
+<div id="checkout">
+<h3 style="margin-top:10px"><span data-i="Total">Total</span>: <span id="total"></span></h3>
+<p class="hint" data-i="finalNote">The final price depends on the actual weight.</p>
+<label id="cutWrap"><span data-i="Cutting">Cutting</span><select id="cCut"></select></label>
+<label><span data-i="Your name">Your name</span><input id="cName" maxlength="60" autocomplete="name"></label>
+<label><span data-i="Phone number">Phone number</span><input id="cPhone" type="tel" maxlength="15" autocomplete="tel"></label>
+<label><span data-i="Pickup or delivery">Pickup or delivery</span><select id="cMode"></select></label>
+<label id="addrWrap" hidden><span data-i="Delivery address">Delivery address</span><textarea id="cAddr" rows="2" maxlength="200"></textarea></label>
+<label><span data-i="Note">Note (for example, when you will come)</span><input id="cNote" maxlength="200"></label>
+<p class="err" id="cartMsg" role="alert" hidden></p>
+<div class="stack">
+<button class="green" id="place" hidden data-i="Place order">Place order</button>
+<a class="btn green" id="send" href="https://wa.me/" target="_blank" rel="noopener" data-i="Send order on WhatsApp">Send order on WhatsApp</a>
+<button class="plain" id="copy" data-i="Copy order text">Copy order text</button>
+</div></div>
+</dialog>
+
+<dialog id="login">
+<div class="bar"><h2>Admin login</h2><button class="plain" data-close aria-label="Close">✕</button></div>
+<form id="loginForm">
+<label id="userWrap">User name<input id="user" autocomplete="username"></label>
+<label><span id="passLabel">Password</span><input id="pass" type="password" autocomplete="current-password" required></label>
+<p class="hint" id="pinHint"></p>
+<p class="err" id="wrong" role="alert" hidden>That user name or password is not right.</p>
+<div class="stack"><button>Log in</button></div>
+</form></dialog>
+
+<dialog id="edit">
+<div class="bar"><h2>Edit product</h2><button class="plain" data-close aria-label="Close">✕</button></div>
+<form id="editForm">
+<label>Name<input id="eName" required maxlength="60"></label>
+<label>Tamil name<input id="eTa" maxlength="60"></label>
+<label>Price per kg or piece<input id="ePrice" type="number" min="0" step="0.5" required></label>
+<label>Correct the stock to<input id="eStock" type="number" min="0" step="0.001" required></label>
+<label>New photo (optional)<input id="eImg" type="file" accept="image/*"></label>
+<div class="stack"><button>Save changes</button></div>
+</form></dialog>
+
+<dialog id="lightbox" aria-label="Photo">
+<img id="big" alt="Shop photo">
+<div class="bar"><button id="prev" aria-label="Previous photo">‹</button><span id="which"></span><button id="next" aria-label="Next photo">›</button><button class="plain" data-close style="color:#fff">Close</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ========== 1. EDIT THESE ========== */
+const SHOP={
+ name:'S.K Chicken Shop', owner:'Ramesh',
+ phone:'', whatsapp:'',          /* whatsapp: country code + number, digits only */
+ address:'', hours:'',
+ map:'https://share.google/TCGMAFeMz02Sb344n',
+ currency:'₹', sample:true,      /* set sample:false once real prices are in */
+ photos:[]                       /* photo files kept next to this page, e.g. 'photos/1.jpg' */
+};
+/* Paste your Firebase config here (see SETUP.md). While this is null the site runs in preview mode. */
+const FIREBASE_CONFIG=null;
+const ADMIN_USER='ramesh', ADMIN_EMAIL='ramesh@skchickenshop.app';
+const PREVIEW_PIN='1234';
+
+/* ========== 2. DATA ========== */
+const SAMPLE=[
+ ['curry','Chicken curry cut (skinless)','தோல் நீக்கிய கோழிக்கறி','kg',260,25,'🍗'],
+ ['skin','Chicken with skin','தோலுடன் கோழிக்கறி','kg',220,18,'🐔'],
+ ['boneless','Boneless chicken','எலும்பில்லா கோழிக்கறி','kg',360,6,'🥩'],
+ ['leg','Chicken leg pieces','கோழி கால் துண்டுகள்','kg',300,1.5,'🍗'],
+ ['country','Country chicken','நாட்டுக்கோழி','kg',480,8,'🐓'],
+ ['egg','Eggs','முட்டை','pc',7,120,'🥚']
+].map(([id,name,ta,unit,price,stock,icon],order)=>({id,name,ta,unit,price,stock,icon,order,img:'',hidden:false}));
+
+const $=id=>document.getElementById(id);
+/* channel logos, taken from the channel website */
+const LOGOS={amma:'data:image/webp;base64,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',
+ sk:'data:image/webp;base64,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'};
+document.querySelectorAll('[data-logo]').forEach(i=>i.src=LOGOS[i.dataset.logo]);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const r2=n=>Math.round(n*100)/100, r3=n=>Math.round(n*1000)/1000;
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const db={products:[],photos:[],orders:[],logs:[],settings:{}};
+const KEY='skchicken-v1';
+let cloud=null, isAdmin=false, lang='en', tab='today', canStore=true;
+
+const shop=()=>({...SHOP,...db.settings});
+const money=n=>shop().currency+r2(n).toLocaleString('en-IN');
+const find=id=>db.products.find(p=>p.id===id);
+const sorted=()=>[...db.products].sort((a,b)=>(a.order||0)-(b.order||0));
+const visible=()=>sorted().filter(p=>!p.hidden);
+
+/* ---- preview storage (this browser only) ---- */
+function loadLocal(){
+ let saved=null;
+ try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){canStore=false}
+ if(saved&&Array.isArray(saved.products))Object.assign(db,saved);
+ else db.products=SAMPLE.map(p=>({...p}));
+}
+function local(change){
+ const before=JSON.stringify(db);
+ change();
+ if(canStore){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){Object.assign(db,JSON.parse(before));throw new Error('This browser has no space left. Delete some photos and try again.')}}
+ render();
+}
+const upsert=(list,item)=>{const i=list.findIndex(x=>x.id===item.id);i<0?list.push(item):list[i]=item};
+
+/* ---- stock rules, shared by preview and Firebase ---- */
+const qtyText=(q,unit)=>unit==='pc'?`${r3(q)} pcs`:`${r3(q)} kg`;
+function movement(p,type,qty){
+ const stock=r3(p.stock+(type==='in'?qty:-qty));
+ if(stock<0)throw new Error(`Only ${qtyText(p.stock,p.unit)} of ${p.name} is in stock. Add stock first.`);
+ return{stock,log:{id:uid('l'),t:Date.now(),pid:p.id,name:p.name,unit:p.unit,type,qty,amount:type==='sale'?r2(qty*p.price):0}};
+}
+function reverse(p,log){
+ const stock=r3(p.stock+(log.type==='in'?-log.qty:log.qty));
+ if(stock<0)throw new Error('Cannot undo: that stock has already been sold.');
+ return stock;
+}
+
+const goodItems=o=>(Array.isArray(o.items)?o.items:[]).filter(i=>i&&typeof i==='object'&&i.pid);
+
+/* ---- one set of actions, two storages ---- */
+const api={
+ async saveProduct(p){
+  if(cloud){const{id,...d}=p;return cloud.F.setDoc(cloud.ref('products',id),d)}
+  local(()=>upsert(db.products,p))},
+ async patchProduct(id,patch){
+  if(cloud)return cloud.F.updateDoc(cloud.ref('products',id),patch);
+  local(()=>Object.assign(find(id),patch))},
+ async deleteProduct(id){
+  if(cloud)return cloud.F.deleteDoc(cloud.ref('products',id));
+  local(()=>db.products=db.products.filter(p=>p.id!==id))},
+ async move(pid,type,qty){
+  if(cloud){const{F,store,ref}=cloud;return F.runTransaction(store,async tx=>{
+   const snap=await tx.get(ref('products',pid));
+   const{stock,log}=movement({...snap.data(),id:pid},type,qty),{id,...data}=log;
+   tx.update(snap.ref,{stock});tx.set(ref('logs',id),data)})}
+  local(()=>{const p=find(pid),m=movement(p,type,qty);p.stock=m.stock;db.logs.unshift(m.log);db.logs=db.logs.slice(0,1500)})},
+ async undo(logId){
+  const log=db.logs.find(l=>l.id===logId);if(!log)return;
+  if(cloud){const{F,store,ref}=cloud;return F.runTransaction(store,async tx=>{
+   const l=await tx.get(ref('logs',logId));if(!l.exists())return;
+   const p=await tx.get(ref('products',log.pid));
+   if(p.exists())tx.update(p.ref,{stock:reverse(p.data(),log)});
+   tx.delete(l.ref)})}
+  local(()=>{const p=find(log.pid);if(p)p.stock=reverse(p,log);db.logs=db.logs.filter(l=>l.id!==logId)})},
+ async savePhoto(src){
+  const photo={id:uid('f'),src,t:Date.now()};
+  if(cloud){const{id,...d}=photo;return cloud.F.setDoc(cloud.ref('photos',id),d)}
+  local(()=>db.photos.push(photo))},
+ async deletePhoto(id){
+  if(cloud)return cloud.F.deleteDoc(cloud.ref('photos',id));
+  local(()=>db.photos=db.photos.filter(p=>p.id!==id))},
+ async saveSettings(s){
+  if(cloud)return cloud.F.setDoc(cloud.ref('settings','shop'),s);
+  local(()=>db.settings=s)},
+ /* customers only create the order; stock changes when the owner completes it */
+ async placeOrder(o){
+  const{F,store}=cloud;
+  await F.addDoc(F.collection(store,'orders'),{...o,status:'New',created:F.serverTimestamp()})},
+ async finishOrder(orderId,weights){
+  const{F,store,ref}=cloud;
+  await F.runTransaction(store,async tx=>{
+   const os=await tx.get(ref('orders',orderId));const o=os.data();if(!o||o.status!=='New')return;
+   const snaps=await Promise.all(goodItems(o).map(i=>tx.get(ref('products',String(i.pid)))));
+   const items=[],writes=[];
+   goodItems(o).forEach((item,n)=>{const qty=weights[n],s=snaps[n];if(!qty)return;
+    if(!s.exists())throw new Error(`${item.name} is no longer a product.`);
+    const m=movement({...s.data(),id:s.id},'sale',qty),{id,...log}=m.log;
+    writes.push(()=>{tx.update(s.ref,{stock:m.stock});tx.set(ref('logs',id),log)});
+    items.push({pid:s.id,name:log.name,unit:log.unit,qty,price:s.data().price})});
+   writes.forEach(w=>w());
+   tx.update(os.ref,{status:'Done',items,total:r2(items.reduce((t,i)=>t+i.qty*i.price,0))})})},
+ async cancelOrder(id){await cloud.F.updateDoc(cloud.ref('orders',id),{status:'Cancelled'})},
+ async deleteOrder(id){await cloud.F.deleteDoc(cloud.ref('orders',id))}
+};
+
+/* ========== 3. LANGUAGE ========== */
+const TA={'Gallery':'புகைப்படங்கள்','Order now':'ஆர்டர் செய்ய','WhatsApp':'வாட்ஸ்அப்','Call the shop':'கடைக்கு அழைக்க',"Today's rate":'இன்றைய விலை','Order by weight':'எடைப்படி ஆர்டர்',
+'Visit us':'எங்கள் கடை','Address':'முகவரி','Opening hours':'கடை நேரம்','Phone':'தொலைபேசி','Map':'வரைபடம்','Find us on Google':'கூகுளில் பார்க்க','Shop photos':'கடை புகைப்படங்கள்','See the shop on Google':'கூகுளில் கடையைப் பார்க்க','Back to shop':'கடைக்குத் திரும்ப',
+'Home':'முகப்பு','Call':'அழைக்க','Cart':'கூடை','Your cart':'உங்கள் கூடை','Total':'மொத்தம்','Cutting':'வெட்டும் முறை','Your name':'உங்கள் பெயர்','Phone number':'தொலைபேசி எண்','Pickup or delivery':'நேரில் அல்லது டெலிவரி','Delivery address':'டெலிவரி முகவரி',
+'Note':'குறிப்பு (எத்தனை மணிக்கு வருவீர்கள் போன்றவை)','Place order':'ஆர்டர் செய்','Send order on WhatsApp':'வாட்ஸ்அப்பில் ஆர்டர் அனுப்பு','Copy order text':'ஆர்டர் விவரத்தை நகலெடு',
+headline:'புதிய கோழிக்கறி, உங்களுக்கு விருப்பமான வெட்டில்',sub:'எடையைத் தேர்ந்தெடுத்து, ஆர்டர் அனுப்பி, கடையில் பெற்றுக்கொள்ளுங்கள்.',sample:'முன்னோட்டம்: இங்கே உள்ள விலையும் இருப்பும் உதாரணங்கள் மட்டுமே.',noPhotos:'கடை புகைப்படங்கள் விரைவில் வரும்.',finalNote:'இறுதி விலை உண்மையான எடையைப் பொறுத்தது.',
+'Add to cart':'கூடையில் சேர்','Sold out':'தீர்ந்துவிட்டது','{q} available':'{q} உள்ளது','Only {q} left':'{q} மட்டுமே உள்ளது','Curry cut':'குழம்பு துண்டுகள்','Small pieces':'சிறிய துண்டுகள்','Biryani cut':'பிரியாணி துண்டுகள்','Whole, not cut':'வெட்டாமல் முழுதாக',
+'Pick up at shop':'கடையில் பெற்றுக்கொள்வேன்','Home delivery':'வீட்டு டெலிவரி','Owner: {n}':'உரிமையாளர்: {n}','Cart is empty.':'கூடை காலியாக உள்ளது.',
+'Our YouTube channels':'எங்கள் யூடியூப் சேனல்கள்','Horror and mystery skits':'திகில் மற்றும் மர்மக் கதைகள்','Tamil family vlogs':'குடும்ப வீடியோக்கள்','Watch on YouTube':'யூடியூப்பில் பார்க்க','Visit the channel website':'சேனல் இணையதளத்தைப் பார்க்க','Remove':'நீக்கு',
+'{q} {p} added to cart':'{p} {q} கூடையில் சேர்ந்தது','Only {q} is available.':'{q} மட்டுமே உள்ளது.','Enter your name.':'உங்கள் பெயரை உள்ளிடவும்.','Enter your phone number.':'உங்கள் தொலைபேசி எண்ணை உள்ளிடவும்.','Enter the delivery address.':'டெலிவரி முகவரியை உள்ளிடவும்.','Order copied':'ஆர்டர் விவரம் நகலெடுக்கப்பட்டது','Order placed. The shop will call you to confirm.':'ஆர்டர் பதிவானது. உறுதிப்படுத்த கடையிலிருந்து அழைப்பார்கள்.'};
+const EN={};
+function t(key,vars={}){let s=(lang==='ta'&&TA[key])||EN[key]||key;for(const k in vars)s=s.replace('{'+k+'}',vars[k]);return s}
+document.querySelectorAll('[data-i]').forEach(n=>EN[n.dataset.i]=n.textContent);
+function applyLang(){
+ document.documentElement.lang=lang;$('langBtn').textContent=lang==='ta'?'English':'தமிழ்';
+ document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t(n.dataset.i));
+ const fill=(sel,values)=>{const old=sel.value;sel.replaceChildren(...values.map(v=>el('option',{value:v,textContent:t(v)})));if(values.includes(old))sel.value=old};
+ fill($('cCut'),['Curry cut','Small pieces','Biryani cut','Whole, not cut']);
+ fill($('cMode'),['Pick up at shop','Home delivery']);
+}
+
+/* ========== 4. CUSTOMER SIDE ========== */
+let cart={};const want={};
+try{cart=JSON.parse(sessionStorage.getItem('skchicken-cart'))||{}}catch(e){}
+let toastTimer;
+function toast(text){const box=$('toast');(document.querySelector('dialog[open]')||document.body).append(box);box.textContent=text;box.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.hidden=true,3500)}
+const pname=p=>lang==='ta'&&p.ta?p.ta:p.name;
+const unitText=(q,unit)=>unit==='pc'?String(q):`${q} ${lang==='ta'?'கிலோ':'kg'}`;
+const perText=unit=>lang==='ta'?(unit==='pc'?'/ஒன்று':'/கிலோ'):(unit==='pc'?'/piece':'/kg');
+function thumb(p){const d=el('div',{className:'thumb'});if(p.img)d.append(el('img',{src:p.img,alt:p.name,loading:'lazy'}));else d.textContent=p.icon||'🍗';return d}
+
+function applyShop(){
+ const s=shop(),soon=lang==='ta'?'விரைவில்':'Coming soon';
+ $('shopName').textContent=s.name;document.title=s.name;
+ $('ownerLine').textContent=s.owner?t('Owner: {n}',{n:s.owner}):'';
+ $('vAddr').textContent=s.address||soon;$('vHours').textContent=s.hours||soon;$('vPhone').textContent=s.phone||soon;
+ $('sample').hidden=!s.sample;
+ for(const a of [$('vMap'),$('gMap')]){a.hidden=!/^https?:\/\//.test(s.map);if(!a.hidden)a.href=s.map}
+ document.querySelectorAll('.call').forEach(a=>s.phone?a.href='tel:'+s.phone.replace(/[^\d+]/g,''):a.removeAttribute('href'));
+ const wa=waNumber();document.querySelectorAll('.wa').forEach(a=>{if(wa){a.href='https://wa.me/'+wa;a.target='_blank';a.rel='noopener'}else a.removeAttribute('href')});
+}
+function waNumber(){let d=String(shop().whatsapp||'').replace(/\D/g,'');if(d.length===10)d=d[0]==='0'?'94'+d.slice(1):'91'+d;return d}
+document.addEventListener('click',e=>{const a=e.target.closest('.call,.wa');if(a&&!a.hasAttribute('href'))toast('The shop phone number is not added yet. Add it in Admin → Shop details.')});
+
+function renderBoard(){
+ $('today').textContent=new Date().toLocaleDateString(lang==='ta'?'ta-IN':'en-IN',{weekday:'long',day:'numeric',month:'long'});
+ $('rates').replaceChildren(...visible().map(p=>el('div',{className:'rate'+(p.stock>0?'':' out')},el('span',{textContent:pname(p)}),el('i'),el('b',{textContent:money(p.price)+perText(p.unit)}))));
+}
+const stepOf=p=>p.unit==='pc'?1:.25;
+const pickDefault=p=>Math.min(p.unit==='pc'?6:1,Math.max(0,p.stock));
+function renderList(){
+ const items=visible();
+ $('empty').hidden=!!items.length;$('empty').textContent='Rates will appear here soon. Please call the shop.';
+ $('list').replaceChildren(...items.map(p=>{
+  const out=p.stock<=0||(p.unit==='kg'&&p.stock<.25),low=p.stock<=(p.unit==='pc'?12:2);
+  const screen=el('output'),quick=el('div',{className:'quick'});
+  const set=n=>{const step=stepOf(p),max=Math.floor(p.stock/step)*step;n=r3(Math.max(step,Math.min(n,max)));want[p.id]=n;screen.textContent=p.unit==='pc'?n+' pcs':n.toFixed(2)+' kg';
+   quick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.q)===n))};
+  for(const q of p.unit==='pc'?[6,12,30]:[.5,1,2])quick.append(el('button',{type:'button',textContent:p.unit==='pc'?q:(q===.5?'½':q)+' kg',disabled:out||q>p.stock,onclick:()=>set(q)})),quick.lastChild.dataset.q=q;
+  const scale=el('div',{className:'scale'},
+   el('button',{type:'button',textContent:'−',ariaLabel:'Less',disabled:out,onclick:()=>set(want[p.id]-stepOf(p))}),screen,
+   el('button',{type:'button',textContent:'+',ariaLabel:'More',disabled:out,onclick:()=>set(want[p.id]+stepOf(p))}));
+  const add=el('button',{type:'button',className:'add',textContent:t('Add to cart'),disabled:out,onclick:()=>{
+   const next=r3((cart[p.id]||0)+want[p.id]);
+   if(next>p.stock)return toast(t('Only {q} is available.',{q:unitText(r3(p.stock),p.unit)}));
+   cart[p.id]=next;renderCart();toast(t('{q} {p} added to cart',{q:unitText(want[p.id],p.unit),p:pname(p)}))}});
+  if(out)screen.textContent='—';else set(want[p.id]||pickDefault(p));
+  return el('article',{className:'item'},thumb(p),
+   el('div',{},el('h3',{textContent:pname(p)}),el('div',{className:'ta',textContent:lang==='ta'?p.name:p.ta||''}),
+    el('div',{className:'price'},money(p.price),el('small',{textContent:' '+perText(p.unit)})),
+    el('div',{className:'stock'+(low?' low':''),textContent:out?t('Sold out'):t(low?'Only {q} left':'{q} available',{q:unitText(r3(p.stock),p.unit)})})),
+   el('div',{className:'pick'},scale,quick,add))}));
+}
+
+const cartItems=()=>Object.entries(cart).map(([id,q])=>{const p=find(id);if(!p||p.hidden)return null;const qty=r3(Math.min(q,p.stock));return qty>0?{pid:id,name:p.name,unit:p.unit,qty,price:p.price}:null}).filter(Boolean);
+const totalOf=items=>r2(items.reduce((s,i)=>s+i.qty*i.price,0));
+function renderCart(){
+ const items=cartItems(),kg=r3(items.filter(i=>i.unit==='kg').reduce((s,i)=>s+i.qty,0));
+ $('cartCount').textContent=t('Cart')+(kg?` (${kg} kg)`:items.length?` (${items.length})`:'');
+ $('lines').replaceChildren(...(items.length?items.map(i=>el('div',{className:'line'},
+   el('div',{},el('b',{textContent:pname(find(i.pid))}),el('div',{textContent:`${qtyText(i.qty,i.unit)} × ${money(i.price)} = ${money(i.qty*i.price)}`})),
+   el('button',{type:'button',className:'danger',textContent:t('Remove'),onclick:()=>{delete cart[i.pid];renderCart()}}))):[el('p',{textContent:t('Cart is empty.')})]));
+ $('checkout').hidden=!items.length;$('total').textContent=money(totalOf(items));
+ $('cutWrap').hidden=!items.some(i=>i.unit==='kg');
+ $('addrWrap').hidden=$('cMode').value!=='Home delivery';
+ $('place').hidden=!cloud;
+ try{sessionStorage.setItem('skchicken-cart',JSON.stringify(cart))}catch(e){}
+}
+function orderData(){
+ const items=cartItems();
+ return{name:$('cName').value.trim(),phone:$('cPhone').value.trim(),mode:$('cMode').value,address:$('cMode').value==='Home delivery'?$('cAddr').value.trim():'',
+  cut:items.some(i=>i.unit==='kg')?$('cCut').value:'',note:$('cNote').value.trim(),items,total:totalOf(items)};
+}
+function orderText(o){
+ return[`New order - ${shop().name}`,...o.items.map(i=>`${i.name}: ${qtyText(i.qty,i.unit)} = ${money(i.qty*i.price)}`),
+  `Total (approx): ${money(o.total)}`,o.cut&&`Cutting: ${o.cut}`,`Name: ${o.name}`,`Phone: ${o.phone}`,o.mode,o.address&&`Address: ${o.address}`,o.note&&`Note: ${o.note}`].filter(Boolean).join('\n');
+}
+function checkOrder(o){
+ const key=!o.name?'Enter your name.':o.phone.replace(/\D/g,'').length<9?'Enter your phone number.':o.mode==='Home delivery'&&!o.address?'Enter the delivery address.':'';
+ const bad=key&&t(key);
+ $('cartMsg').textContent=bad;$('cartMsg').hidden=!bad;return!bad;
+}
+$('send').onclick=e=>{const o=orderData();if(!checkOrder(o))return e.preventDefault();
+ if(!waNumber()){e.preventDefault();return toast('The shop WhatsApp number is not added yet. Add it in Admin → Shop details.')}
+ $('send').href=`https://wa.me/${waNumber()}?text=${encodeURIComponent(orderText(o))}`};
+$('copy').onclick=async()=>{const o=orderData();if(!checkOrder(o))return;try{await navigator.clipboard.writeText(orderText(o));toast(t('Order copied'))}catch(e){toast('Copy is blocked in this browser.')}};
+$('place').onclick=async()=>{const o=orderData();if(!checkOrder(o))return;$('place').disabled=true;
+ try{await api.placeOrder(o);cart={};renderCart();$('cart').close();toast(t('Order placed. The shop will call you to confirm.'))}
+ catch(e){toast('Could not place the order. Please call the shop.')}$('place').disabled=false};
+$('cartBtn').onclick=()=>{renderCart();$('cart').showModal()};
+$('cMode').onchange=renderCart;
+$('orderNow').onclick=()=>$('products').scrollIntoView({behavior:'smooth'});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* ---- gallery ---- */
+let shotAt=0;
+const allPhotos=()=>[...SHOP.photos.map(src=>({src})),...[...db.photos].sort((a,b)=>a.t-b.t)];
+function renderGallery(){
+ const list=allPhotos();
+ $('noPhotos').hidden=!!list.length;
+ $('photos').replaceChildren(...list.map((p,i)=>el('button',{type:'button',ariaLabel:'Open photo '+(i+1),onclick:()=>{showShot(i);$('lightbox').showModal()}},el('img',{src:p.src,alt:'Shop photo '+(i+1),loading:'lazy'}))));
+}
+function showShot(i){const list=allPhotos();if(!list.length)return;shotAt=(i+list.length)%list.length;$('big').src=list[shotAt].src;$('which').textContent=`${shotAt+1} of ${list.length}`}
+$('prev').onclick=()=>showShot(shotAt-1);$('next').onclick=()=>showShot(shotAt+1);
+$('lightbox').onkeydown=e=>{if(e.key==='ArrowLeft')showShot(shotAt-1);if(e.key==='ArrowRight')showShot(shotAt+1)};
+let downX=null;$('big').onpointerdown=e=>downX=e.clientX;$('big').onpointerup=e=>{if(downX!==null&&Math.abs(e.clientX-downX)>45)showShot(shotAt+(e.clientX<downX?1:-1));downX=null};
+
+/* ========== 5. ADMIN ========== */
+/* keep what is being typed when live data redraws the lists */
+function keepTyped(root,draw){
+ const at=root.contains(document.activeElement)?document.activeElement.dataset.k:null,typed={};
+ root.querySelectorAll('[data-k]').forEach(i=>{if(i.value!==i.defaultValue)typed[i.dataset.k]=i.value});
+ draw();
+ root.querySelectorAll('[data-k]').forEach(i=>{if(i.dataset.k in typed)i.value=typed[i.dataset.k];if(i.dataset.k===at)i.focus()});
+}
+function numberBox(key,value,label,step){const i=el('input',{type:'number',min:0,step,inputMode:'decimal',ariaLabel:label,placeholder:label});i.defaultValue=value;i.dataset.k=key;return i}
+async function run(work,done){try{await work();if(done)toast(done);return true}catch(e){toast(e.code?'Could not save. Check the internet and try again.':e.message);return false}}
+/* delete buttons must be tapped twice */
+function twice(label,work){let armed;const b=el('button',{type:'button',className:'danger',textContent:label});
+ b.onclick=()=>{if(!armed){b.textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}clearTimeout(armed);armed=0;run(work)};return b}
+const table=(head,rows)=>el('table',{},el('thead',{},el('tr',{},...head.map(h=>el('th',{textContent:h})))),el('tbody',{},...rows.map(r=>el('tr',{},...r.map(c=>el('td',{},c))))));
+const dayKey=t=>new Date(t).toLocaleDateString('en-CA');
+const TYPE={in:'Stock in',sale:'Sold',waste:'Waste'};
+
+function renderToday(){
+ const today=db.logs.filter(l=>dayKey(l.t)===dayKey(Date.now()));
+ const sum=(list,type,unit)=>r3(list.filter(l=>l.type===type&&(!unit||l.unit===unit)).reduce((s,l)=>s+l.qty,0));
+ const sales=list=>list.reduce((s,l)=>s+(l.amount||0),0);
+ const tile=(label,value)=>el('div',{className:'tile'},label,el('b',{textContent:value}));
+ $('tiles').replaceChildren(
+  tile('Sales today',money(sales(today))),
+  tile('Sold today',sum(today,'sale','kg')+' kg'),
+  tile('Chicken left',r3(db.products.filter(p=>p.unit==='kg').reduce((s,p)=>s+p.stock,0))+' kg'),
+  tile('New orders',String(db.orders.filter(o=>o.status==='New').length)));
+ keepTyped($('stockRows'),()=>$('stockRows').replaceChildren(...sorted().map(p=>{
+  const price=numberBox('price-'+p.id,p.price,'Price',.5),qty=numberBox('qty-'+p.id,'',p.unit==='pc'?'Pieces':'Weight in kg',p.unit==='pc'?1:.001);
+  const act=type=>el('button',{type:'button',className:type==='sale'?'green':type==='in'?'':'plain',textContent:TYPE[type],onclick:async()=>{
+   const raw=qty.value,n=r3(Number(raw));
+   if(!(n>0)||(p.unit==='pc'&&!Number.isInteger(n)))return toast('Enter how much first.');
+   qty.value='';
+   if(!await run(()=>api.move(p.id,type,n),`${TYPE[type]}: ${qtyText(n,p.unit)} ${p.name}`)){const box=document.querySelector(`[data-k="qty-${p.id}"]`);if(box)box.value=raw}}});
+  const savePrice=el('button',{type:'button',className:'plain',textContent:'Save price',onclick:async()=>{
+   const n=Number(price.value);if(price.value===''||!(n>=0))return toast('Enter a price.');
+   price.defaultValue=price.value;await run(()=>api.patchProduct(p.id,{price:n}),'Price saved')}});
+  return el('div',{className:'stockrow'},
+   el('div',{className:'bar'},el('b',{textContent:p.name}),el('span',{className:'stock'+(p.stock<=(p.unit==='pc'?12:2)?' low':''),textContent:qtyText(p.stock,p.unit)+' left'})),
+   el('div',{className:'inline acts'},qty,act('in'),act('sale'),act('waste')),
+   el('div',{className:'inline'},el('span',{textContent:`Rate ${shop().currency} per ${p.unit==='pc'?'piece':'kg'}`}),price,savePrice))})));
+ $('logs').replaceChildren(today.length?table(['Time','Product','What','Amount',''],today.map(l=>[
+  new Date(l.t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),l.name,`${TYPE[l.type]} ${qtyText(l.qty,l.unit)}`,l.amount?money(l.amount):'–',
+  el('button',{type:'button',className:'plain',textContent:'Undo',onclick:()=>run(()=>api.undo(l.id),'Entry undone')})]))
+  :el('p',{textContent:'Nothing recorded today. Add the morning stock above.'}));
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return d});
+ $('week').replaceChildren(table(['Day','In (kg)','Sold (kg)','Waste (kg)','Sales'],days.map(d=>{const list=db.logs.filter(l=>dayKey(l.t)===dayKey(d));
+  return[d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}),sum(list,'in','kg'),sum(list,'sale','kg'),sum(list,'waste','kg'),money(sales(list))]})));
+}
+function renderItems(){
+ $('itemRows').replaceChildren(...sorted().map(p=>el('div',{className:'prow'},thumb(p),
+  el('div',{className:'grow'},el('b',{textContent:p.name+(p.hidden?' (hidden)':'')}),el('div',{textContent:`${money(p.price)} ${p.unit==='pc'?'per piece':'per kg'}, ${qtyText(p.stock,p.unit)} in stock`})),
+  el('button',{type:'button',textContent:'Edit',onclick:()=>openEdit(p)}),
+  el('button',{type:'button',className:'plain',textContent:p.hidden?'Show':'Hide',onclick:()=>run(()=>api.patchProduct(p.id,{hidden:!p.hidden}))}),
+  twice('Delete',()=>api.deleteProduct(p.id)))));
+}
+function orderCard(o){
+ const items=goodItems(o),open=o.status==='New';
+ const when=o.created?.toDate?.().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})||'';
+ const inputs=items.map((i,n)=>numberBox(`o-${o.id}-${n}`,i.qty,'Actual '+(i.unit==='pc'?'pieces':'kg'),i.unit==='pc'?1:.001));
+ const card=el('div',{className:'stockrow'},
+  el('div',{className:'bar'},el('b',{textContent:`${o.name}, ${o.phone}`}),el('span',{textContent:`${o.status} · ${money(Number(o.total)||0)}`})),
+  el('div',{className:'hint',textContent:[when,o.mode,o.address,o.cut,o.note].filter(Boolean).join(' | ')}),
+  ...items.map((i,n)=>el('div',{className:'inline'},el('span',{textContent:`${i.name}: ${qtyText(Number(i.qty),i.unit)}`}),...(open?[inputs[n]]:[]))));
+ card.append(el('div',{className:'inline'},...(open?[
+  el('button',{type:'button',className:'green',textContent:'Done, weigh and sell',onclick:()=>{const w=inputs.map(x=>r3(Number(x.value)));
+   if(w.some(n=>!(n>=0))||!w.some(n=>n>0))return toast('Enter the weights first.');run(()=>api.finishOrder(o.id,w),'Order completed')}}),
+  twice('Cancel order',()=>api.cancelOrder(o.id))]:[twice('Delete',()=>api.deleteOrder(o.id))])));
+ return card;
+}
+function renderOrders(){
+ const open=db.orders.filter(o=>o.status==='New'),past=db.orders.filter(o=>o.status!=='New').slice(0,30);
+ $('orderNote').textContent=cloud?(open.length?'Change the weight to what the scale shows, then tap Done.':'No new orders.'):'Online orders are listed here after Firebase is connected. Until then, orders arrive on WhatsApp.';
+ keepTyped($('orders'),()=>$('orders').replaceChildren(...open.map(orderCard)));
+ $('history').replaceChildren(...(past.length?past.map(orderCard):[el('p',{textContent:'No past orders.'})]));
+}
+function renderShots(){
+ $('shotRows').replaceChildren(...[...db.photos].sort((a,b)=>a.t-b.t).map((p,i)=>el('div',{},el('img',{src:p.src,alt:'Shop photo '+(i+1)}),twice('Delete',()=>api.deletePhoto(p.id)))));
+}
+let shopDirty=false;
+function fillShopForm(){
+ if(shopDirty)return;const s=shop();
+ for(const k of ['name','owner','phone','whatsapp','address','hours','map','currency'])$('s'+k[0].toUpperCase()+k.slice(1)).value=s[k];
+ $('sSample').checked=!!s.sample;
+}
+function renderAdmin(){
+ document.querySelectorAll('[data-panel]').forEach(s=>s.hidden=s.dataset.panel!==tab);
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+ $('modeNote').textContent=cloud?'Changes are saved online and show to every customer.':'Preview mode: changes are saved in this browser only. Customers will not see them until Firebase is connected.';
+ ({today:renderToday,items:renderItems,orders:renderOrders,shots:renderShots,shop:fillShopForm})[tab]();
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;renderAdmin()}};
+
+async function shrink(file,max){
+ let img;try{img=await createImageBitmap(file)}catch(e){throw new Error('That photo type cannot be read. Use a JPG or PNG.')}
+ const s=Math.min(1,max/Math.max(img.width,img.height)),c=el('canvas',{width:Math.round(img.width*s),height:Math.round(img.height*s)});
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72);
+}
+$('addForm').onsubmit=async e=>{e.preventDefault();const form=e.target,btn=form.querySelector('button');btn.disabled=true;
+ const ok=await run(async()=>{const name=$('nName').value.trim();if(!name)throw new Error('Enter a name.');
+  const file=$('nImg').files[0];
+  await api.saveProduct({id:uid('p'),name,ta:$('nTa').value.trim(),unit:$('nUnit').value,price:Number($('nPrice').value),stock:r3(Number($('nStock').value)),icon:$('nUnit').value==='pc'?'🥚':'🍗',order:Date.now(),img:file?await shrink(file,480):'',hidden:false})},'Product added');
+ if(ok)form.reset();btn.disabled=false};
+let editing=null;
+function openEdit(p){editing={id:p.id,stock:p.stock};$('editForm').reset();$('eName').value=p.name;$('eTa').value=p.ta||'';$('ePrice').value=p.price;$('eStock').value=p.stock;$('edit').showModal()}
+$('editForm').onsubmit=async e=>{e.preventDefault();
+ const ok=await run(async()=>{const patch={name:$('eName').value.trim(),ta:$('eTa').value.trim(),price:Number($('ePrice').value)};
+  if(!patch.name)throw new Error('Enter a name.');
+  /* stock is written only if you changed it, so a sale made meanwhile is not lost */
+  const stock=r3(Number($('eStock').value));if(stock!==editing.stock)patch.stock=stock;
+  const file=$('eImg').files[0];if(file)patch.img=await shrink(file,480);
+  await api.patchProduct(editing.id,patch)},'Changes saved');
+ if(ok)$('edit').close()};
+$('shotInput').onchange=async e=>{const files=[...e.target.files];let n=0;
+ for(const f of files){if(await run(async()=>api.savePhoto(await shrink(f,1200))))n++;else break}
+ e.target.value='';if(n)toast(n+(n===1?' photo added':' photos added'))};
+$('shopForm').oninput=()=>shopDirty=true;
+$('shopForm').onsubmit=async e=>{e.preventDefault();const s={sample:$('sSample').checked};
+ for(const k of ['name','owner','phone','whatsapp','address','hours','map','currency'])s[k]=$('s'+k[0].toUpperCase()+k.slice(1)).value.trim();
+ shopDirty=false;if(!await run(()=>api.saveSettings(s),'Shop details saved'))shopDirty=true};
+
+/* ========== 6. PAGES AND LOGIN ========== */
+function route(){
+ let view=['gallery','admin'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+ const locked=view==='admin'&&!isAdmin;
+ for(const id of ['home','gallery','admin'])$(id).hidden=id!==(locked?'home':view);
+ if(locked&&!$('login').open){
+  $('userWrap').hidden=!FIREBASE_CONFIG;$('passLabel').textContent=FIREBASE_CONFIG?'Password':'PIN';
+  $('pinHint').textContent=FIREBASE_CONFIG?'':`Preview mode. The PIN is ${PREVIEW_PIN}.`;$('wrong').hidden=true;$('login').showModal()}
+ if(view==='gallery'){watchPhotos();renderGallery()}
+ if(view==='admin'&&isAdmin){watchPhotos();renderAdmin()}
+}
+addEventListener('hashchange',()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());route();scrollTo(0,0)});
+const go=view=>{if(location.hash==='#'+view)route();else location.hash=view};
+$('galleryBtn').onclick=()=>go('gallery');
+$('adminBtn').onclick=()=>go('admin');
+$('login').onclose=()=>{if(location.hash==='#admin'&&!isAdmin)location.hash='home'};
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('wrong').hidden=true;
+ if(!FIREBASE_CONFIG){
+  if($('pass').value!==PREVIEW_PIN){$('wrong').hidden=false;return}
+  isAdmin=true;try{sessionStorage.setItem('skchicken-in','1')}catch(e){}$('pass').value='';$('login').close();go('admin');return}
+ if(!cloud)return toast('Still connecting. Try again in a moment.');
+ try{if($('user').value.trim().toLowerCase()!==ADMIN_USER)throw 0;await cloud.U.signInWithEmailAndPassword(cloud.auth,ADMIN_EMAIL,$('pass').value);$('pass').value=''}
+ catch(err){$('wrong').hidden=false}};
+$('logout').onclick=async()=>{
+ if(cloud&&!await run(()=>cloud.U.signOut(cloud.auth)))return;
+ isAdmin=false;try{sessionStorage.removeItem('skchicken-in')}catch(e){}go('home');toast('Logged out')};
+$('langBtn').onclick=()=>{lang=lang==='en'?'ta':'en';try{localStorage.setItem('skchicken-lang',lang)}catch(e){}applyLang();render()};
+
+function render(){
+ applyShop();renderBoard();renderList();renderCart();
+ if(!$('gallery').hidden)renderGallery();
+ if(!$('admin').hidden)renderAdmin();
+}
+
+/* ========== 7. START ========== */
+let watchPhotos=()=>{};
+async function connect(){
+ const url=n=>`https://www.gstatic.com/firebasejs/13.5.1/firebase-${n}.js`;
+ const[A,F,U]=await Promise.all(['app','firestore','auth'].map(n=>import(url(n))));
+ const app=A.initializeApp(FIREBASE_CONFIG),store=F.getFirestore(app),auth=U.getAuth(app);
+ cloud={F,U,store,auth,ref:(c,id)=>F.doc(store,c,id)};
+ const list=s=>s.docs.map(d=>({...d.data(),id:d.id}));
+ const fail=()=>toast('Could not load the latest rates. Please call the shop.');
+ F.onSnapshot(F.collection(store,'products'),s=>{db.products=list(s);render()},fail);
+ F.onSnapshot(cloud.ref('settings','shop'),d=>{db.settings=d.data()||{};render()},fail);
+ let photosOn=false;
+ watchPhotos=()=>{if(photosOn)return;photosOn=true;F.onSnapshot(F.collection(store,'photos'),s=>{db.photos=list(s);render()},()=>{photosOn=false})};
+ let stops=[];
+ U.onAuthStateChanged(auth,async user=>{
+  stops.forEach(f=>f());stops=[];isAdmin=user?.email===ADMIN_EMAIL;
+  if(!isAdmin){db.orders=[];db.logs=[];route();return}
+  /* first login: put the starting products in the database with zero stock */
+  await run(async()=>{if((await F.getDocs(F.collection(store,'products'))).empty)
+   for(const{id,...v}of SAMPLE)await F.setDoc(cloud.ref('products',id),{...v,stock:0})});
+  const since=Date.now()-8*864e5;
+  stops=[F.onSnapshot(F.query(F.collection(store,'logs'),F.where('t','>=',since),F.orderBy('t','desc')),s=>{db.logs=list(s);render()},fail),
+   F.onSnapshot(F.query(F.collection(store,'orders'),F.orderBy('created','desc'),F.limit(200)),s=>{db.orders=list(s);render()},fail)];
+  if($('login').open){$('login').close();go('admin')}else route();
+ });
+ if(location.hash==='#gallery')watchPhotos();
+}
+try{if(localStorage.getItem('skchicken-lang')==='ta')lang='ta'}catch(e){}
+if(FIREBASE_CONFIG){connect().catch(()=>toast('Could not connect. Check the internet and reload.'))}
+else{loadLocal();try{isAdmin=sessionStorage.getItem('skchicken-in')==='1'}catch(e){}
+ addEventListener('storage',e=>{if(e.key===KEY){loadLocal();render()}})}
+applyLang();render();route();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
