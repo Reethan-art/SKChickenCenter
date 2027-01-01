@@ -289,13 +289,26 @@ nav a,nav button{flex:1;background:transparent;color:var(--ink);padding:4px;font
 nav a{display:block;text-align:center;text-decoration:none;cursor:pointer;font-weight:700}
 nav span{display:block;font-size:20px}
 #cartBtn{background:var(--red);color:#fff}
+@keyframes cartBump{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-5deg)}65%{transform:scale(.95) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes cartRing{from{box-shadow:0 0 0 0 #ffc61acc}to{box-shadow:0 0 0 14px #ffc61a00}}
+#cartBtn.bump{animation:cartBump .55s cubic-bezier(.3,1.4,.5,1),cartRing .55s ease-out}
+#cartCount{display:inline-block}
+@keyframes countPop{40%{transform:scale(1.35)}}
+#cartCount.pop{animation:countPop .5s ease}
+.add,.offer button{transition:transform .15s,background .2s,color .2s}
+.add:active,.offer button:active{transform:scale(.95)}
+@keyframes addedPop{50%{transform:scale(1.08)}}
+.add.added,.offer button.added{background:#146c43;color:#fff;animation:addedPop .35s ease}
+.fly{position:fixed;left:0;top:0;z-index:100;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:2px solid var(--red);box-shadow:0 6px 18px #0006;font-size:22px;line-height:1;pointer-events:none;will-change:transform,opacity}
+.fly img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 dialog{border:0;border-radius:12px;padding:16px;width:min(460px,94vw);max-height:92vh;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0009}
 .line{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 dialog label{margin-top:10px}
 .stack{display:grid;gap:8px;margin-top:12px}
 .err{color:var(--redink);font-weight:700}
-#toast{position:fixed;z-index:20;left:50%;bottom:90px;transform:translateX(-50%);background:#211c1b;color:#fff;padding:10px 16px;border-radius:10px;width:max-content;max-width:92vw;box-shadow:0 6px 20px #0005}
+#toast{position:fixed;z-index:20;left:50%;bottom:90px;transform:translateX(-50%);background:#211c1b;color:#fff;padding:10px 16px;border-radius:10px;width:max-content;max-width:92vw;box-shadow:0 6px 20px #0005;animation:toastIn .25s ease-out}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,14px)}}
 .yt{flex:none}.yt a{display:block;padding:9px 14px;border:2px solid var(--yellow);border-radius:8px;color:#fff;font-weight:700;text-decoration:none}
 [hidden]{display:none!important}
 </style>
@@ -324,7 +337,6 @@ footer .logo{margin:0 auto 10px}footer p{margin:4px 0}footer a{color:#ffc61a}
 <div id="checkout">
 <h3 style="margin-top:10px"><span data-i="Total">Total</span>: <span id="total"></span></h3>
 <p class="hint" data-i="finalNote">The final price depends on the actual weight.</p>
-<label id="cutWrap"><span data-i="Cutting">Cutting</span><select id="cCut"></select></label>
 <label><span data-i="Your name">Your name</span><input id="cName" maxlength="60" autocomplete="name"></label>
 <label><span data-i="Phone number">Phone number</span><input id="cPhone" type="tel" maxlength="15" autocomplete="tel"></label>
 <label><span data-i="Pickup or delivery">Pickup or delivery</span><select id="cMode"></select></label>
@@ -540,7 +552,6 @@ const ML={'{n}% off':'{n}% കിഴിവ്','Offers':'ഓഫറുകൾ','{q
 'Cart':'കാർട്ട്',
 'Your cart':'നിങ്ങളുടെ കാർട്ട്',
 'Total':'ആകെ',
-'Cutting':'മുറിക്കുന്ന രീതി',
 'Your name':'നിങ്ങളുടെ പേര്',
 'Phone number':'ഫോൺ നമ്പർ',
 'Pickup or delivery':'കടയിൽ നിന്നോ ഡെലിവറിയോ',
@@ -555,13 +566,10 @@ const ML={'{n}% off':'{n}% കിഴിവ്','Offers':'ഓഫറുകൾ','{q
 'noPhotos':'കടയുടെ ചിത്രങ്ങൾ ഉടൻ വരും.',
 'finalNote':'യഥാർത്ഥ തൂക്കം അനുസരിച്ചായിരിക്കും അവസാന വില.',
 'Add to cart':'കാർട്ടിൽ ചേർക്കുക',
+'Added':'ചേർത്തു',
 'Sold out':'തീർന്നു',
 '{q} available':'{q} ലഭ്യമാണ്',
 'Only {q} left':'{q} മാത്രം ബാക്കി',
-'Curry cut':'കറി കട്ട്',
-'Small pieces':'ചെറിയ കഷണങ്ങൾ',
-'Biryani cut':'ബിരിയാണി കട്ട്',
-'Whole, not cut':'മുറിക്കാതെ മുഴുവനായി',
 'Pick up at shop':'കടയിൽ നിന്ന് എടുക്കും',
 'Home delivery':'ഹോം ഡെലിവറി',
 'Owner: {n}':'ഉടമ: {n}',
@@ -586,7 +594,6 @@ function applyLang(){
  document.documentElement.lang=lang;$('langBtn').textContent=lang==='ml'?'English':'മലയാളം';
  document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t(n.dataset.i));
  const fill=(sel,values)=>{const old=sel.value;sel.replaceChildren(...values.map(v=>el('option',{value:v,textContent:t(v)})));if(values.includes(old))sel.value=old};
- fill($('cCut'),['Curry cut','Small pieces','Biryani cut','Whole, not cut']);
  fill($('cMode'),['Pick up at shop','Home delivery']);
 }
 
@@ -629,9 +636,7 @@ function renderOffers(){
    el('div',{className:'big',textContent:offerText(p)}),
    el('s',{textContent:money(normal)+(off?perText(p.unit):'')}),' ',...(off?[el('b',{textContent:money(now)+perText(p.unit)}),' ']:[]),
    el('span',{className:'save',textContent:t('You save {m}',{m:money(normal-now)})}),el('br'),
-   el('button',{type:'button',textContent:out?t('Sold out'):t('Add {q} to cart',{q:unitText(q,p.unit)}),disabled:out,onclick:()=>{
-    const next=r3((cart[p.id]||0)+q);if(next>p.stock)return toast(t('Only {q} is available.',{q:unitText(r3(p.stock),p.unit)}));
-    cart[p.id]=next;renderCart();toast(t('{q} {p} added to cart',{q:unitText(q,p.unit),p:pname(p)}))}})))}));
+   el('button',{type:'button',textContent:out?t('Sold out'):t('Add {q} to cart',{q:unitText(q,p.unit)}),disabled:out,onclick:e=>addItem(e.currentTarget,p,q)})))}));
 }
 function renderList(){
  const items=visible();
@@ -645,10 +650,7 @@ function renderList(){
   const scale=el('div',{className:'scale'},
    el('button',{type:'button',textContent:'−',ariaLabel:'Less',disabled:out,onclick:()=>set(want[p.id]-stepOf(p))}),screen,
    el('button',{type:'button',textContent:'+',ariaLabel:'More',disabled:out,onclick:()=>set(want[p.id]+stepOf(p))}));
-  const add=el('button',{type:'button',className:'add',textContent:t('Add to cart'),disabled:out,onclick:()=>{
-   const next=r3((cart[p.id]||0)+want[p.id]);
-   if(next>p.stock)return toast(t('Only {q} is available.',{q:unitText(r3(p.stock),p.unit)}));
-   cart[p.id]=next;renderCart();toast(t('{q} {p} added to cart',{q:unitText(want[p.id],p.unit),p:pname(p)}))}});
+  const add=el('button',{type:'button',className:'add',textContent:t('Add to cart'),disabled:out,onclick:e=>addItem(e.currentTarget,p,want[p.id])});
   if(out)screen.textContent='—';else set(want[p.id]||pickDefault(p));
   return el('article',{className:'item'},thumb(p),
    el('div',{},el('h3',{textContent:pname(p)}),el('div',{className:'ta',textContent:lang==='ml'?p.name:localName(p)}),
@@ -656,6 +658,39 @@ function renderList(){
      ...(hasOffer(p)?[el('div',{className:'deal',textContent:offerText(p)})]:[]),
     el('div',{className:'stock'+(low?' low':''),textContent:out?t('Sold out'):t(low?'Only {q} left':'{q} available',{q:unitText(r3(p.stock),p.unit)})})),
    el('div',{className:'pick'},scale,quick,add))}));
+}
+
+/* ---- add to cart: button feedback, flying chip and cart bump ---- */
+function addItem(btn,p,q){
+ const next=r3((cart[p.id]||0)+q);
+ if(next>p.stock)return toast(t('Only {q} is available.',{q:unitText(r3(p.stock),p.unit)}));
+ cart[p.id]=next;renderCart();
+ toast(t('{q} {p} added to cart',{q:unitText(q,p.unit),p:pname(p)}));
+ markAdded(btn);flyToCart(btn,p);
+}
+function markAdded(btn){
+ if(!btn.dataset.label)btn.dataset.label=btn.textContent;
+ btn.textContent='✓ '+t('Added');btn.classList.add('added');
+ clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=btn.dataset.label;btn.classList.remove('added')},1100);
+}
+function flyToCart(from,p){
+ if(calm.matches)return;
+ const cartBtn=$('cartBtn'),r=from.getBoundingClientRect(),tr=cartBtn.getBoundingClientRect(),size=42;
+ const chip=el('div',{className:'fly','aria-hidden':'true'});
+ if(p.img)chip.append(el('img',{src:p.img,alt:''}));else chip.textContent=p.icon||'🛒';
+ document.body.append(chip);
+ if(!chip.animate){chip.remove();return}
+ const sx=r.left+r.width/2,sy=r.top+r.height/2,tx=tr.left+tr.width/2,ty=tr.top+tr.height/2;
+ const cx=(sx+tx)/2,cy=Math.min(sy,ty)-Math.min(160,70+Math.abs(tx-sx)*.3),N=18,frames=[];
+ for(let i=0;i<=N;i++){
+  const k=i/N,u=1-k,x=u*u*sx+2*u*k*cx+k*k*tx,y=u*u*sy+2*u*k*cy+k*k*ty;
+  const sc=k<.12?.35+k/.12*.65:k<.8?1:1-(k-.8)/.2*.65,op=k<.82?1:1-(k-.82)/.18;
+  frames.push({transform:`translate(${r3(x-size/2)}px,${r3(y-size/2)}px) scale(${r3(sc)})`,opacity:r3(op)});
+ }
+ chip.style.transform=frames[0].transform;
+ const anim=chip.animate(frames,{duration:Math.min(850,Math.max(560,Math.hypot(tx-sx,ty-sy)*.85)),easing:'linear'});
+ anim.onfinish=()=>{chip.remove();$('cartCount').classList.remove('pop');cartBtn.classList.remove('bump');void cartBtn.offsetWidth;$('cartCount').classList.add('pop');cartBtn.classList.add('bump')};
+ anim.oncancel=()=>chip.remove();
 }
 
 const cartItems=()=>Object.entries(cart).map(([id,q])=>{const p=find(id);if(!p||p.hidden)return null;const qty=r3(Math.min(q,p.stock));return qty>0?{pid:id,name:p.name,unit:p.unit,qty,price:p.price,...offerOf(p)}:null}).filter(Boolean);
@@ -667,7 +702,6 @@ function renderCart(){
    el('div',{},el('b',{textContent:pname(find(i.pid))}),el('div',{textContent:lineTotal(i,i.qty)<r2(i.qty*i.price)?`${qtyText(i.qty,i.unit)} = ${money(lineTotal(i,i.qty))} (${t('offer price')})`:`${qtyText(i.qty,i.unit)} × ${money(i.price)} = ${money(lineTotal(i,i.qty))}`})),
    el('button',{type:'button',className:'danger',textContent:t('Remove'),onclick:()=>{delete cart[i.pid];renderCart()}}))):[el('p',{textContent:t('Cart is empty.')})]));
  $('checkout').hidden=!items.length;$('total').textContent=money(totalOf(items));
- $('cutWrap').hidden=!items.some(i=>i.unit==='kg');
  $('addrWrap').hidden=$('cMode').value!=='Home delivery';
  $('place').hidden=!cloud;
  try{sessionStorage.setItem('skchicken-cart',JSON.stringify(cart))}catch(e){}
@@ -675,11 +709,11 @@ function renderCart(){
 function orderData(){
  const items=cartItems();
  return{name:$('cName').value.trim(),phone:$('cPhone').value.trim(),mode:$('cMode').value,address:$('cMode').value==='Home delivery'?$('cAddr').value.trim():'',
-  cut:items.some(i=>i.unit==='kg')?$('cCut').value:'',note:$('cNote').value.trim(),items,total:totalOf(items)};
+  note:$('cNote').value.trim(),items,total:totalOf(items)};
 }
 function orderText(o){
  return[`New order - ${shop().name}`,...o.items.map(i=>`${i.name}: ${qtyText(i.qty,i.unit)} = ${money(lineTotal(i,i.qty))}`),
-  `Total (approx): ${money(o.total)}`,o.cut&&`Cutting: ${o.cut}`,`Name: ${o.name}`,`Phone: ${o.phone}`,o.mode,o.address&&`Address: ${o.address}`,o.note&&`Note: ${o.note}`].filter(Boolean).join('\n');
+  `Total (approx): ${money(o.total)}`,`Name: ${o.name}`,`Phone: ${o.phone}`,o.mode,o.address&&`Address: ${o.address}`,o.note&&`Note: ${o.note}`].filter(Boolean).join('\n');
 }
 function checkOrder(o){
  const key=!o.name?'Enter your name.':o.phone.replace(/\D/g,'').length<9?'Enter your phone number.':o.mode==='Home delivery'&&!o.address?'Enter the delivery address.':'';
