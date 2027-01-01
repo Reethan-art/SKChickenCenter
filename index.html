@@ -153,6 +153,13 @@ header button{animation:dropDown .6s ease-out both}#langBtn{animation-delay:.1s}
 @media(prefers-reduced-motion:reduce){.offer .save{animation:none}}
 #admin .btns{display:flex;gap:8px;flex-wrap:wrap}
 </style>
+<style>
+#billForm{margin-top:8px}
+.billtotal{display:flex;justify-content:space-between;font-size:24px;font-weight:800;border-top:2px solid var(--line);padding:10px 0;margin-top:8px}
+#printArea{display:none}
+@media print{body{background:#fff!important;padding:0!important}body>*:not(#printArea){display:none!important}
+ #printArea{display:block;white-space:pre-wrap;font:14px/1.5 monospace;color:#000;max-width:80mm}}
+</style>
 <section id="products"><h2 data-i="Order by weight">Order by weight</h2><div class="list" id="list"></div><p id="empty" hidden></p></section>
 
 <style>
@@ -228,13 +235,28 @@ th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
 <div class="bar"><h2>Admin</h2><div class="btns"><button type="button" class="green" id="saveAll">Save all changes</button><button class="danger" id="logout">Log out</button></div></div>
 <p class="hint" id="modeNote"></p>
 <div class="tabs" role="tablist" id="tabs">
-<button role="tab" data-tab="today">Today's stock</button><button role="tab" data-tab="items">Products</button><button role="tab" data-tab="offers">Offers</button><button role="tab" data-tab="orders">Orders</button><button role="tab" data-tab="shots">Photos</button><button role="tab" data-tab="shop">Shop details</button></div>
+<button role="tab" data-tab="today">Today's stock</button><button role="tab" data-tab="bill">Bill</button><button role="tab" data-tab="items">Products</button><button role="tab" data-tab="offers">Offers</button><button role="tab" data-tab="orders">Orders</button><button role="tab" data-tab="shots">Photos</button><button role="tab" data-tab="shop">Shop details</button></div>
 
 <section data-panel="today">
 <div class="tiles" id="tiles"></div>
 <div class="box"><h3>Stock</h3><p class="hint">Type a weight, then tap what happened. "Stock in" is new chicken arriving, "Sold" is a counter sale, "Waste" is spoiled or cleaning loss.</p><div id="stockRows"></div></div>
 <div class="box"><h3>Today's entries</h3><div class="scroll" id="logs"></div></div>
 <div class="box"><h3>Last 7 days</h3><div class="scroll" id="week"></div></div>
+</section>
+
+<section data-panel="bill">
+<div class="box"><h3 id="billTitle">New bill</h3>
+<label>Customer name (optional)<input id="bName" maxlength="60"></label>
+<form id="billForm" class="form" novalidate>
+<label>Product<select id="bProduct"></select></label>
+<label id="bQtyLabel">Weight in kg<input id="bQty" type="number" min="0" step="0.001" inputmode="decimal"></label>
+<button id="bAdd">Add item</button>
+</form>
+<div id="billLines"></div>
+<div class="billtotal"><span>Total</span><b id="billSum"></b></div>
+<div class="inline"><button type="button" class="green" id="bSave">Save bill</button><button type="button" class="plain" id="bClear">Clear</button></div>
+</div>
+<div class="box"><h3>Saved bills</h3><p class="hint">Bills from the last 8 days.</p><div id="bills"></div></div>
 </section>
 
 <section data-panel="items">
@@ -866,7 +888,7 @@ function renderAdmin(){
  document.querySelectorAll('[data-panel]').forEach(s=>s.hidden=s.dataset.panel!==tab);
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
  $('modeNote').textContent=cloud?'Changes are saved online and show to every customer.':'Preview mode: changes are saved in this browser only. Customers will not see them until Firebase is connected.';
- ({today:renderToday,items:renderItems,offers:renderOfferAdmin,orders:renderOrders,shots:renderShots,shop:fillShopForm})[tab]();
+ ({today:renderToday,bill:renderBill,items:renderItems,offers:renderOfferAdmin,orders:renderOrders,shots:renderShots,shop:fillShopForm})[tab]();
 }
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;renderAdmin()}};
 
@@ -924,6 +946,88 @@ $('saveAll').onclick=async()=>{
  btn.disabled=false;
  if(ok){renderAdmin();toast(weights?'Saved. Weights still need Stock in, Sold or Waste.':'All changes saved')}
 };
+
+/* ========== BILLING ========== */
+/* A bill is a set of "Sold" entries that share a billId, so stock and sales totals stay correct. */
+let billLines=[],editBill=null,editLine=-1;
+const billTotal=lines=>r2(lines.reduce((s,i)=>s+lineTotal(i,i.qty),0));
+const savedBills=()=>{const map=new Map();for(const l of db.logs){if(!l.billId)continue;
+ if(!map.has(l.billId))map.set(l.billId,{id:l.billId,no:l.billNo,t:l.t,customer:l.customer||'',lines:[]});map.get(l.billId).lines.push(l)}
+ return[...map.values()].map(b=>(b.lines.sort((a,c)=>a.line-c.line),b)).sort((a,b)=>b.t-a.t)};
+
+/* saves a new bill, replaces an edited one, or (with no lines) deletes it */
+async function writeBill(bill,lines,oldLogs){
+ const pids=[...new Set([...oldLogs,...lines].map(i=>i.pid))];
+ const work=products=>{
+  for(const l of oldLogs){const p=products[l.pid];if(p)p.stock=r3(p.stock+l.qty)}
+  return lines.map((i,n)=>{const p=products[i.pid];if(!p)throw new Error(`${i.name} is no longer a product.`);
+   const m=movement(p,'sale',i.qty);p.stock=m.stock;
+   return{...m.log,t:bill.t,billId:bill.id,billNo:bill.no,customer:bill.customer,line:n,price:i.price,...offerOf(i),amount:lineTotal(i,i.qty)}});
+ };
+ if(cloud){const{F,store,ref}=cloud;return F.runTransaction(store,async tx=>{
+  for(const l of oldLogs)if(!(await tx.get(ref('logs',l.id))).exists())throw new Error('This bill was changed on another device. Open it again.');
+  const snaps=await Promise.all(pids.map(id=>tx.get(ref('products',id)))),products={};
+  snaps.forEach((s,n)=>{if(s.exists())products[pids[n]]={...s.data(),id:pids[n]}});
+  const logs=work(products);
+  snaps.forEach((s,n)=>{if(s.exists())tx.update(s.ref,{stock:products[pids[n]].stock})});
+  oldLogs.forEach(l=>tx.delete(ref('logs',l.id)));
+  logs.forEach(({id,...d})=>tx.set(ref('logs',id),d))})}
+ local(()=>{const products={};pids.forEach(id=>{const p=find(id);if(p)products[id]={...p}});
+  const logs=work(products),old=new Set(oldLogs.map(l=>l.id));
+  for(const id in products)find(id).stock=products[id].stock;
+  db.logs=[...logs,...db.logs.filter(l=>!old.has(l.id))].sort((a,b)=>b.t-a.t).slice(0,1500)})
+}
+function billText(b){
+ const s=shop();
+ return[s.name,s.address,s.phone&&'Phone: '+s.phone,`Bill ${b.no}`,new Date(b.t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}),b.customer&&'Customer: '+b.customer,'------------------------',
+  ...b.lines.map(i=>`${i.name}\n  ${qtyText(i.qty,i.unit)} x ${money(i.price)} = ${money(lineTotal(i,i.qty))}${lineTotal(i,i.qty)<r2(i.qty*i.price)?' (offer)':''}`),
+  '------------------------',`TOTAL: ${money(billTotal(b.lines))}`,'Thank you!'].filter(Boolean).join('\n');
+}
+function printBill(b){let box=$('printArea');if(!box){box=el('div',{id:'printArea'});document.body.append(box)}box.textContent=billText(b);window.print()}
+function resetBill(){billLines=[];editBill=null;editLine=-1;$('bName').value='';$('bQty').value=''}
+function billUnit(){const p=find($('bProduct').value);$('bQtyLabel').firstChild.textContent=p&&p.unit==='pc'?'Pieces':'Weight in kg'}
+function renderBill(){
+ const sel=$('bProduct'),was=sel.value;
+ sel.replaceChildren(...sorted().map(p=>el('option',{value:p.id,textContent:`${p.name} - ${money(p.price)}${p.unit==='pc'?'/piece':'/kg'} (${qtyText(p.stock,p.unit)} left)`})));
+ if(find(was))sel.value=was;billUnit();
+ $('billTitle').textContent=editBill?`Editing bill ${editBill.no}`:'New bill';
+ $('bSave').textContent=editBill?'Update bill':'Save bill';$('bClear').textContent=editBill?'Cancel edit':'Clear';
+ $('bAdd').textContent=editLine<0?'Add item':'Update item';
+ $('billLines').replaceChildren(...billLines.map((i,n)=>el('div',{className:'prow'},
+  el('div',{className:'grow'},el('b',{textContent:i.name}),el('div',{textContent:`${qtyText(i.qty,i.unit)} x ${money(i.price)} = ${money(lineTotal(i,i.qty))}`+(lineTotal(i,i.qty)<r2(i.qty*i.price)?' (offer)':'')})),
+  el('button',{type:'button',textContent:'Edit',onclick:()=>{editLine=n;renderBill();$('bProduct').value=i.pid;billUnit();$('bQty').value=i.qty;$('bQty').focus()}}),
+  el('button',{type:'button',className:'danger',textContent:'Remove',onclick:()=>{billLines.splice(n,1);editLine=-1;$('bQty').value='';renderBill()}}))));
+ $('billSum').textContent=money(billTotal(billLines));
+ const bills=savedBills();
+ $('bills').replaceChildren(...(bills.length?bills.map(b=>el('div',{className:'stockrow'},
+  el('div',{className:'bar'},el('b',{textContent:`${b.no}${b.customer?' - '+b.customer:''}`}),el('b',{textContent:money(billTotal(b.lines))})),
+  el('div',{className:'hint',textContent:b.lines.map(i=>`${i.name} ${qtyText(i.qty,i.unit)}`).join(', ')}),
+  el('div',{className:'inline'},
+   el('button',{type:'button',textContent:'Edit',onclick:()=>{editBill=b;editLine=-1;billLines=b.lines.map(l=>({pid:l.pid,name:l.name,unit:l.unit,qty:l.qty,price:l.price,...offerOf(l)}));$('bName').value=b.customer;$('bQty').value='';renderBill();$('billTitle').scrollIntoView({behavior:'smooth',block:'center'})}}),
+   el('button',{type:'button',className:'plain',textContent:'Print',onclick:()=>printBill(b)}),
+   el('button',{type:'button',className:'green',textContent:'WhatsApp',onclick:()=>window.open('https://wa.me/?text='+encodeURIComponent(billText(b)),'_blank','noopener')}),
+   twice('Delete',async()=>{await writeBill(b,[],b.lines);if(editBill?.id===b.id)resetBill();renderAdmin();toast('Bill deleted, stock returned')})))):[el('p',{textContent:'No bills yet.'})]));
+}
+$('bProduct').onchange=billUnit;
+$('billForm').onsubmit=e=>{e.preventDefault();
+ const p=find($('bProduct').value),qty=r3(Number($('bQty').value));
+ if(!p)return toast('Choose a product.');
+ if(!(qty>0)||(p.unit==='pc'&&!Number.isInteger(qty)))return toast('Enter how much first.');
+ const old=editLine>=0?billLines[editLine]:null,same=billLines.findIndex((i,n)=>i.pid===p.id&&n!==editLine);
+ /* a line already on the bill keeps the price it was billed at */
+ const kept=old&&old.pid===p.id?old:billLines[same];
+ const line={...(kept||{pid:p.id,name:p.name,unit:p.unit,price:p.price,...offerOf(p)}),qty};
+ if(same>=0){line.qty=r3(qty+billLines[same].qty);billLines[same]=line;if(editLine>=0)billLines.splice(editLine,1)}
+ else if(editLine>=0)billLines[editLine]=line;else billLines.push(line);
+ editLine=-1;$('bQty').value='';renderBill()};
+$('bClear').onclick=()=>{resetBill();renderBill()};
+$('bSave').onclick=async()=>{
+ if(!billLines.length)return toast('Add an item first.');
+ const d=new Date(),two=n=>String(n).padStart(2,'0'),editing=editBill;
+ const bill={id:editing?editing.id:uid('b'),t:editing?editing.t:d.getTime(),no:editing?editing.no:two(d.getDate())+two(d.getMonth()+1)+'-'+two(d.getHours())+two(d.getMinutes())+two(d.getSeconds()),customer:$('bName').value.trim()};
+ $('bSave').disabled=true;
+ if(await run(()=>writeBill(bill,billLines,editing?editing.lines:[]),editing?'Bill updated':'Bill saved')){resetBill();renderAdmin()}
+ $('bSave').disabled=false};
 
 /* ========== 6. PAGES AND LOGIN ========== */
 function route(){
@@ -993,7 +1097,7 @@ async function connect(){
  let stops=[];
  U.onAuthStateChanged(auth,async user=>{
   stops.forEach(f=>f());stops=[];isAdmin=user?.email===ADMIN_EMAIL;
-  if(!isAdmin){db.orders=[];db.logs=[];route();return}
+  if(!isAdmin){db.orders=[];db.logs=[];resetBill();route();return}
   /* first login: put the starting products in the database with zero stock */
   await run(async()=>{if((await F.getDocs(F.collection(store,'products'))).empty)
    for(const{id,...v}of SAMPLE)await F.setDoc(cloud.ref('products',id),{...v,stock:0})});
