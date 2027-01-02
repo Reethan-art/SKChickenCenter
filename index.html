@@ -208,6 +208,11 @@ header button{animation:dropDown .6s ease-out both}#langBtn{animation-delay:.1s}
 #pay .paybox{background:var(--card);border:4px solid var(--yellow);border-radius:16px;padding:16px;text-align:center;max-width:420px;margin:0 auto 16px}
 #payQr img{width:min(100%,260px);height:auto;image-rendering:pixelated;background:#fff}
 #payId{font-weight:800;overflow-wrap:anywhere}
+#cartPay{text-align:center;border:3px solid var(--yellow);border-radius:14px;padding:12px;margin:8px 0;background:#fff;color:#19181f}
+#cartQr img{width:min(100%,240px);height:auto;image-rendering:pixelated;display:block;margin:8px auto}
+#cartPay .hint{color:#444;margin:0 0 8px}
+.sign-img{display:block;max-width:170px;max-height:60px;margin:6px auto -32px}
+.sign-prev{background:#fff;border:1px dashed #888;border-radius:10px;padding:8px;max-width:260px;display:block}
 #pay .paybtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .inv-pay{display:flex;gap:12px;align-items:center;border:2px solid #19181f;border-radius:10px;padding:8px;margin-top:10px}
 .inv-pay img{width:132px;height:132px;flex:none;image-rendering:pixelated}
@@ -344,6 +349,11 @@ th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
 <label><input id="sSample" type="checkbox" style="width:auto"> Show "prices are examples" notice</label>
 <button>Save details</button>
 </form></div>
+<div class="box"><h3>Signature on bills</h3>
+<p class="hint">Ramesh signs on white paper with a dark pen. Take a close photo of only the signature and add it here. It is saved only on this phone or computer.</p>
+<img id="signPrev" class="sign-prev" alt="Saved signature" hidden>
+<label>Signature photo<input id="signInput" type="file" accept="image/*"></label>
+<button type="button" class="plain" id="signRemove" hidden>Remove signature</button></div>
 </section>
 </main>
 
@@ -406,6 +416,7 @@ footer .logo{margin:0 auto 10px}footer p{margin:4px 0}footer a{color:#ffc61a}
 <label><span data-i="Pickup or delivery">Pickup or delivery</span><select id="cMode"></select></label>
 <label id="addrWrap" hidden><span data-i="Delivery address">Delivery address</span><textarea id="cAddr" rows="2" maxlength="200"></textarea></label>
 <label id="payChoice"><span data-i="Payment">Payment</span><select id="cPay"><option value="Cash">Cash</option><option value="GPay">GPay</option></select></label>
+<div id="cartPay" hidden><b id="cartPayAmt"></b><div id="cartQr"></div><p class="hint" data-i="payAfter">The total can change with the actual weight. You can also pay after the shop confirms it.</p><a class="btn" id="cartPayOpen" data-i="Open GPay">Open GPay</a></div>
 <label><span data-i="Note">Note (for example, when you will come)</span><input id="cNote" maxlength="200"></label>
 <p class="err" id="cartMsg" role="alert" hidden></p>
 <div class="stack">
@@ -2906,7 +2917,7 @@ const api={
 };
 
 /* ========== 3. LANGUAGE ========== */
-const ML={'Pay with GPay':'GPay വഴി പണമടയ്ക്കൂ','Scan with GPay, PhonePe, Paytm or any UPI app':'GPay, PhonePe, Paytm അല്ലെങ്കിൽ ഏതെങ്കിലും UPI ആപ്പ് ഉപയോഗിച്ച് സ്കാൻ ചെയ്യൂ','Open GPay':'GPay തുറക്കൂ','Copy UPI ID':'UPI ID കോപ്പി ചെയ്യൂ','Payment':'പണമടയ്ക്കൽ',
+const ML={'payAfter':'യഥാർത്ഥ തൂക്കം അനുസരിച്ച് ആകെ തുക മാറാം. കട സ്ഥിരീകരിച്ച ശേഷവും പണമടയ്ക്കാം.','Scan to pay':'സ്കാൻ ചെയ്ത് അടയ്ക്കൂ','Pay with GPay':'GPay വഴി പണമടയ്ക്കൂ','Scan with GPay, PhonePe, Paytm or any UPI app':'GPay, PhonePe, Paytm അല്ലെങ്കിൽ ഏതെങ്കിലും UPI ആപ്പ് ഉപയോഗിച്ച് സ്കാൻ ചെയ്യൂ','Open GPay':'GPay തുറക്കൂ','Copy UPI ID':'UPI ID കോപ്പി ചെയ്യൂ','Payment':'പണമടയ്ക്കൽ',
 '{n}% off':'{n}% കിഴിവ്','Offers':'ഓഫറുകൾ','{q} for {m}':'{q} {m} മാത്രം','You save {m}':'{m} ലാഭം','Add {q} to cart':'{q} കാർട്ടിൽ ചേർക്കൂ','offer price':'ഓഫർ വില',
 'Gallery':'ചിത്രങ്ങൾ',
 'Order now':'ഓർഡർ ചെയ്യൂ',
@@ -3082,8 +3093,14 @@ function renderCart(){
  $('checkout').hidden=!items.length;$('total').textContent=money(totalOf(items));
  $('addrWrap').hidden=$('cMode').value!=='Home delivery';
  $('place').hidden=!cloud;
+ renderCartPay(totalOf(items));
  try{sessionStorage.setItem('skchicken-cart',JSON.stringify(cart))}catch(e){}
 }
+function renderCartPay(total){
+ const on=!$('payChoice').hidden&&$('cPay').value==='GPay'&&total>0;$('cartPay').hidden=!on;if(!on)return;
+ $('cartPayAmt').textContent=`${t('Scan to pay')} ${money(total)}`;$('cartQr').replaceChildren(qrImg(payLink(total)));$('cartPayOpen').href=payLink(total);
+}
+$('cPay').onchange=()=>{renderCartPay(totalOf(cartItems()));if(!$('cartPay').hidden)$('cartPay').scrollIntoView({behavior:'smooth',block:'nearest'})};
 function orderData(){
  const items=cartItems();
  return{name:$('cName').value.trim(),phone:$('cPhone').value.trim(),mode:$('cMode').value,address:$('cMode').value==='Home delivery'?$('cAddr').value.trim():'',
@@ -3352,6 +3369,38 @@ function inWords(n){
  const total=Math.round(n*100),rupees=Math.floor(total/100),paise=total%100,t=w(rupees)+' rupees'+(paise?' and '+w(paise)+' paise':'')+' only';
  return t[0].toUpperCase()+t.slice(1);
 }
+const SIGN_KEY='skchicken-sign';
+const getSign=()=>{try{return localStorage.getItem(SIGN_KEY)||''}catch(e){return''}};
+function renderSign(){const d=getSign();$('signPrev').hidden=$('signRemove').hidden=!d;if(d)$('signPrev').src=d}
+/* keeps the pen strokes and makes the paper see-through, even with a shadow across the photo */
+function cleanSign(img){
+ const k=Math.min(1,900/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*k)),h=Math.max(1,Math.round(img.height*k));
+ const c=el('canvas',{width:w,height:h}),x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+ const data=x.getImageData(0,0,w,h),d=data.data,lum=new Float32Array(w*h),W=w+1,sum=new Float64Array(W*(h+1));
+ for(let j=0;j<h;j++){let row=0;for(let i=0;i<w;i++){const n=j*w+i;lum[n]=.299*d[n*4]+.587*d[n*4+1]+.114*d[n*4+2];row+=lum[n];sum[(j+1)*W+i+1]=sum[j*W+i+1]+row}}
+ const r=Math.max(15,Math.round(Math.max(w,h)/16));let l=w,t0=h,rt=-1,bt=-1,ink=0;
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  const a=Math.max(0,i-r),b=Math.min(w,i+r+1),e=Math.max(0,j-r),f=Math.min(h,j+r+1),n=j*w+i;
+  const mean=(sum[f*W+b]-sum[e*W+b]-sum[f*W+a]+sum[e*W+a])/((b-a)*(f-e));
+  const alpha=Math.max(0,Math.min(255,(mean-lum[n]-18)*9));
+  d[n*4]=20;d[n*4+1]=24;d[n*4+2]=70;d[n*4+3]=alpha;
+  if(alpha>100){ink++;l=Math.min(l,i);rt=Math.max(rt,i);t0=Math.min(t0,j);bt=Math.max(bt,j)}
+ }
+ if(ink<60||ink>w*h*.3)return'';
+ x.putImageData(data,0,0);
+ const cw=rt-l+1,ch=bt-t0+1,z=Math.min(1,500/cw,200/ch),out=el('canvas',{width:Math.max(1,Math.round(cw*z)),height:Math.max(1,Math.round(ch*z))});
+ out.getContext('2d').drawImage(c,l,t0,cw,ch,0,0,out.width,out.height);return out.toDataURL('image/png');
+}
+$('signInput').onchange=e=>{const file=e.target.files[0];if(!file)return;
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{const d=cleanSign(img);URL.revokeObjectURL(url);
+  if(!d)return toast('Signature not clear. Use white paper, a dark pen and a close photo.');
+  try{localStorage.setItem(SIGN_KEY,d)}catch(err){return toast('Could not save on this device.')}
+  renderSign();toast('Signature saved.')};
+ img.onerror=()=>{URL.revokeObjectURL(url);toast('Could not open that photo.')};
+ img.src=url;e.target.value=''};
+$('signRemove').onclick=()=>{try{localStorage.removeItem(SIGN_KEY)}catch(e){}renderSign();toast('Signature removed.')};
+renderSign();
 function showBill(b){
  let dlg=$('billView');
  if(!dlg){
@@ -3379,7 +3428,7 @@ function showBill(b){
   el('p',{className:'inv-words',textContent:'Amount in words: '+inWords(total)}),
   ...(s.upi&&total>0?[el('div',{className:'inv-pay'},qrImg(payLink(total)),el('div',{},el('b',{textContent:`Scan to pay ${money(total)} with GPay`}),line('UPI ID: '+s.upi),line('Any UPI app works')))]:[]),
   el('div',{className:'inv-foot'},el('div',{},line(s.upi?'Payment: Cash / GPay':'Payment: Cash'),line('Thank you, visit again!')),
-   el('div',{className:'inv-sign'},line('For '+s.name),el('span',{textContent:'Authorised signature'}))));
+   el('div',{className:'inv-sign'},line('For '+s.name),...(getSign()?[el('img',{className:'sign-img',src:getSign(),alt:'Signature'})]:[]),el('span',{textContent:'Authorised signature'}))));
  if(!dlg.open)dlg.showModal();
 }
 /* bill for a customer's order: uses the weights in the boxes, and today's price until the order is done */
