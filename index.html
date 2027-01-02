@@ -205,22 +205,15 @@ header button{animation:dropDown .6s ease-out both}#langBtn{animation-delay:.1s}
 [hidden]{display:none!important}
 </style>
 <style>
-#pay .paybox{background:var(--card);border:4px solid var(--yellow);border-radius:16px;padding:16px;text-align:center;max-width:420px;margin:0 auto 16px}
-#payQr img{width:min(100%,260px);height:auto;image-rendering:pixelated;background:#fff}
-#payId{font-weight:800;overflow-wrap:anywhere}
 #cartPay{text-align:center;border:3px solid var(--yellow);border-radius:14px;padding:12px;margin:8px 0;background:#fff;color:#19181f}
 #cartQr img{width:min(100%,240px);height:auto;image-rendering:pixelated;display:block;margin:8px auto}
 #cartPay .hint{color:#444;margin:0 0 8px}
 .sign-img{display:block;max-width:170px;max-height:60px;margin:6px auto -32px}
 .sign-prev{background:#fff;border:1px dashed #888;border-radius:10px;padding:8px;max-width:260px;display:block}
-#pay .paybtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .inv-pay{display:flex;gap:12px;align-items:center;border:2px solid #19181f;border-radius:10px;padding:8px;margin-top:10px}
 .inv-pay img{width:132px;height:132px;flex:none;image-rendering:pixelated}
 .inv-pay div{min-width:0;overflow-wrap:anywhere}
 </style>
-<section id="pay"><div class="paybox"><h2 data-i="Pay with GPay">Pay with GPay</h2><p data-i="Scan with GPay, PhonePe, Paytm or any UPI app">Scan with GPay, PhonePe, Paytm or any UPI app</p>
-<div id="payQr"></div><p id="payId"></p>
-<div class="paybtns"><a class="btn" id="payOpen" data-i="Open GPay">Open GPay</a><button type="button" class="plain" id="payCopy" data-i="Copy UPI ID">Copy UPI ID</button></div></div></section>
 <section id="visit"><h2 data-i="Visit us">Visit us</h2><div class="info">
 <div><h3 data-i="Address">Address</h3><p id="vAddr"></p></div>
 <div><h3 data-i="Opening hours">Opening hours</h3><p id="vHours"></p></div>
@@ -2855,9 +2848,8 @@ function reverse(p,log){
 function payLink(amount){const s=shop(),base=s.upi===SHOP.upi?SHOP_QR:`upi://pay?pa=${encodeURIComponent(s.upi).replace('%40','@')}&pn=${encodeURIComponent(s.name)}`;
  return amount>0?`${base}&am=${amount.toFixed(2)}&cu=INR`:base}
 function qrImg(text){const q=qrcode(0,'M');q.addData(text);q.make();return el('img',{className:'qr',src:q.createDataURL(6,24),alt:'GPay QR code'})}
-/* the "Pay with GPay" card on the shop page */
-function renderPay(){const s=shop();$('pay').hidden=!s.upi;$('payChoice').hidden=!s.upi;if(!s.upi)return;
- $('payQr').replaceChildren(qrImg(payLink()));$('payId').textContent=s.upi;$('payOpen').href=payLink()}
+/* the Payment choice at checkout is hidden when there is no UPI ID */
+function renderPay(){$('payChoice').hidden=!shop().upi}
 const goodItems=o=>(Array.isArray(o.items)?o.items:[]).filter(i=>i&&typeof i==='object'&&i.pid);
 
 /* ---- one set of actions, two storages ---- */
@@ -3276,7 +3268,6 @@ async function addProduct(){const form=$('addForm'),btn=form.querySelector('butt
   const file=$('nImg').files[0];
   await api.saveProduct({id:uid('p'),name,ta:$('nTa').value.trim(),unit:$('nUnit').value,price:Number($('nPrice').value),stock:r3(Number($('nStock').value)),icon:$('nUnit').value==='pc'?'🥚':'🍗',order:Date.now(),img:file?await shrink(file,480):'',hidden:false})},'Product added');
  if(ok)form.reset();btn.disabled=false;return ok}
-$('payCopy').onclick=()=>{navigator.clipboard?.writeText(shop().upi).then(()=>toast('UPI ID copied'),()=>toast(shop().upi))};
 $('addForm').onsubmit=e=>{e.preventDefault();addProduct()};
 let editing=null;
 function openEdit(p){editing={id:p.id,stock:p.stock};$('editForm').reset();$('eName').value=p.name;$('eTa').value=localName(p);$('ePrice').value=p.price;$('eStock').value=p.stock;$('edit').showModal()}
